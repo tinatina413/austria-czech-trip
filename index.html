@@ -85,8 +85,8 @@
             <span class="w-7 h-7 rounded-full bg-caramel-light text-caramel-dark flex items-center justify-center text-xs"><i class="fa-solid fa-plane"></i></span>
             <h2 class="font-serif font-bold text-base">中華航空航班資訊</h2>
           </div>
-          <button onclick="copyStr('D66Z2Q', '已複製訂位代號 D66Z2Q')" class="px-3 py-1.5 rounded-xl bg-caramel text-white text-xs font-bold flex items-center gap-1.5 active:scale-95 transition">
-            <span>代號 D66Z2Q</span><i class="fa-regular fa-copy"></i>
+          <button onclick="copyStr('F4R9OI', '已複製訂位代號 F4R9OI')" class="px-3 py-1.5 rounded-xl bg-caramel text-white text-xs font-bold flex items-center gap-1.5 active:scale-95 transition">
+            <span>代號 F4R9OI</span><i class="fa-regular fa-copy"></i>
           </button>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
@@ -97,8 +97,8 @@
           </div>
           <div class="bg-cream-sand/60 rounded-xl p-3 border border-cream-border">
             <div class="flex justify-between font-bold text-rose mb-1"><span>回程 CI 068 (直飛)</span><span class="bg-white px-2 py-0.5 rounded-full text-[10px]">01/01 元旦</span></div>
-            <div class="flex items-center justify-between font-bold text-sm my-1"><span>PRG 11:05</span><i class="fa-solid fa-arrow-right text-espresso-light text-xs"></i><span>TPE 06:10 <span class="text-[10px] text-espresso-muted">+1 (01/02)</span></span></div>
-            <p class="text-[11px] text-espresso-muted">布拉格機場 ➔ 桃園 (05:30 專車送機)</p>
+            <div class="flex items-center justify-between font-bold text-sm my-1"><span>PRG 10:30</span><i class="fa-solid fa-arrow-right text-espresso-light text-xs"></i><span>TPE 05:25 <span class="text-[10px] text-espresso-muted">+1 (01/02)</span></span></div>
+            <p class="text-[11px] text-espresso-muted">布拉格機場 ➔ 桃園 (06:00 專車送機)</p>
           </div>
         </div>
       </div>
@@ -401,7 +401,7 @@
       {
         id: 'd1', date: '12/20-21', wk: '日→一', city: '台北 ➔ 維也納',
         title: '啟程飛往音樂之都・美泉宮皇家聖誕市集',
-        alerts: ['✈️ CI 063 23:35 起飛 ➔ 06:30 抵維也納 (代號 D66Z2Q)', '🎫 WienMobil 啟用 7 日純交通數位票 (€25.20)'],
+        alerts: ['✈️ CI 063 23:35 起飛 ➔ 06:30 抵維也納 (代號 F4R9OI)', '🎫 WienMobil 啟用 7 日純交通數位票 (€25.20)'],
         transit: '機場搭 VAB 1 巴士至維也納西站（需另購票），轉 U3（往 Ottakring）2 站至 Hütteldorfer Straße 站寄放行李；去美泉宮搭 U3（往 Simmering）至 Johnstraße 轉 10A 公車。',
         stops: [
           { name: '維也納機場 VAB 1 巴士上車處', q: 'Vienna Airport Bus Station VIE' },
@@ -595,15 +595,15 @@
       {
         id: 'd12', date: '01/01', wk: '週五', city: '布拉格 ➔ 台北',
         title: '元旦早班機・機場海關退稅・滿載幸福返家',
-        alerts: ['🚐 05:30 Podolí 公寓門口準時預約 Bolt 送機！', '🧾 抵達機場先去海關 (Customs) 蓋退稅章再托運！', '✈️ CI 068 11:05 起飛 ➔ 次日 06:10 抵桃園 (代號 D66Z2Q)'],
-        transit: '05:30 準時於 Podolská 86, 147 00 Praha 4 門口搭乘預約 Bolt 前往布拉格機場第一航廈（約 30-35 分鐘）。',
+        alerts: ['🚐 06:00 Podolí 公寓門口準時預約 Bolt 送機！', '🧾 抵達機場先去海關 (Customs) 蓋退稅章再托運！', '✈️ CI 068 10:30 起飛 ➔ 次日 05:25 抵桃園 (代號 F4R9OI)'],
+        transit: '06:00 準時於 Podolská 86, 147 00 Praha 4 門口搭乘預約 Bolt 前往布拉格機場第一航廈（約 30-35 分鐘）。',
         stops: [
           { name: 'Podolí 公寓門口 Bolt 送機上車處', q: 'Podolská 86, 147 00 Praha 4' }
         ],
         items: [
-          { time: '05:30 - 06:10', tag: '專車送機', title: '預約 Bolt 前往布拉格機場 (PRG)', desc: '05:30 於 Podolí 公寓門口上車直達第一航廈。', map: 'Václav Havel Airport Prague Terminal 1', board: { name: 'Podolí 公寓門口 Bolt 上車處', q: 'Podolská 86, 147 00 Praha 4' } },
-          { time: '06:15 - 08:30', tag: '退稅關鍵', title: '海關退稅蓋章 & 辦理華航登機托運', desc: '先至 Customs 櫃檯出示奧捷退稅單與商品蓋章，再到華航櫃檯托運與領取退稅。', map: 'Václav Havel Airport Prague' },
-          { time: '11:05', tag: '甜蜜返航', title: '搭乘華航 CI 068 直飛返台', desc: '1/2 06:10 抵達桃園機場，奧捷蜜月旅圓滿落幕🥂', map: 'Taiwan Taoyuan International Airport' }
+          { time: '06:00 - 06:40', tag: '專車送機', title: '預約 Bolt 前往布拉格機場 (PRG)', desc: '06:00 於 Podolí 公寓門口上車直達第一航廈。', map: 'Václav Havel Airport Prague Terminal 1', board: { name: 'Podolí 公寓門口 Bolt 上車處', q: 'Podolská 86, 147 00 Praha 4' } },
+          { time: '06:40 - 09:00', tag: '退稅關鍵', title: '海關退稅蓋章 & 辦理華航登機托運', desc: '先至 Customs 櫃檯出示奧捷退稅單與商品蓋章，再到華航櫃檯托運與領取退稅。', map: 'Václav Havel Airport Prague' },
+          { time: '10:30', tag: '甜蜜返航', title: '搭乘華航 CI 068 直飛返台', desc: '1/2 05:25 抵達桃園機場，奧捷蜜月旅圓滿落幕🥂', map: 'Taiwan Taoyuan International Airport' }
         ]
       }
     ];
