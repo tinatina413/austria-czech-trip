@@ -7,11 +7,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="奧捷蜜月旅🥂" />
   <title>奧捷蜜月旅🥂｜2026–2027 專屬旅遊手冊</title>
-  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- FontAwesome CDN -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <!-- Google Fonts: Noto Serif TC + Noto Sans TC -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
@@ -63,20 +60,22 @@
 </head>
 <body class="antialiased selection:bg-caramel/20">
 
-  <!-- 頂部固定標題列 -->
+  <!-- Top Header -->
   <header class="sticky top-0 z-30 bg-cream/95 backdrop-blur-md border-b border-sand/70 px-4 pt-3 pb-3">
     <div class="max-w-lg mx-auto flex items-center justify-between">
       <div>
-        <div class="flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-caramel uppercase font-semibold">
-          <span>AUSTRIA &amp; CZECHIA</span>
-          <span class="w-1 h-1 rounded-full bg-roseclay"></span>
-          <span class="text-mocha font-normal tracking-normal">2026.12.20 – 2027.01.01</span>
-        </div>
+        <p class="text-[10px] tracking-[0.22em] text-mocha uppercase font-medium">AUSTRIA &amp; CZECHIA</p>
         <h1 class="font-serif text-xl font-bold text-espresso tracking-wide mt-0.5">奧捷蜜月旅🥂</h1>
       </div>
-      <div class="bg-ivory border border-sand rounded-full px-3.5 py-1.5 flex items-center gap-1.5 shadow-sm">
-        <i class="fa-solid fa-heart text-roseclay text-xs"></i>
-        <span class="text-xs font-bold text-espresso">13 Days</span>
+      <div class="flex items-center gap-2">
+        <div class="text-right text-[11px] text-mocha leading-tight">
+          <div>2026.12.20 –</div>
+          <div>2027.01.01</div>
+        </div>
+        <div class="bg-ivory border border-sand rounded-full px-3 py-1 flex items-center gap-1.5 shadow-sm">
+          <i class="fa-solid fa-heart text-roseclay text-xs"></i>
+          <span class="text-xs font-semibold text-espresso">13 Days</span>
+        </div>
       </div>
     </div>
   </header>
@@ -86,7 +85,7 @@
     <!-- ==================== TAB 1: PLAN ==================== -->
     <section id="tab-plan" class="tab-panel active space-y-4">
 
-      <!-- 中華航空航班資訊卡片 -->
+      <!-- Flight Card -->
       <div class="bg-ivory border border-sand rounded-3xl p-4 shadow-soft">
         <div class="flex items-center justify-between mb-3">
           <div class="flex items-center gap-2">
@@ -102,7 +101,7 @@
         </div>
 
         <div class="space-y-2.5">
-          <!-- 去程 CI 063 -->
+          <!-- Outbound -->
           <div class="bg-cream border border-sand/80 rounded-2xl p-3">
             <div class="flex items-center justify-between text-xs mb-1">
               <span class="font-semibold text-caramel">去程 CI 063（直飛）</span>
@@ -128,7 +127,7 @@
             </div>
           </div>
 
-          <!-- 回程 CI 068 -->
+          <!-- Inbound -->
           <div class="bg-cream border border-sand/80 rounded-2xl p-3">
             <div class="flex items-center justify-between text-xs mb-1">
               <span class="font-semibold text-roseclay">回程 CI 068（直飛）</span>
@@ -156,7 +155,7 @@
         </div>
       </div>
 
-      <!-- 四城浪漫住宿總覽手風琴 -->
+      <!-- Hotels Accordion -->
       <div class="bg-ivory border border-sand rounded-3xl shadow-soft overflow-hidden">
         <button onclick="toggleHotels()" class="w-full p-4 flex items-center justify-between text-left">
           <div class="flex items-center gap-2.5">
@@ -173,10 +172,10 @@
         <div id="hotel-list" class="hidden px-4 pb-4 space-y-2.5 border-t border-sand/60 pt-3"></div>
       </div>
 
-      <!-- 橫向滑動 12 天日期切換膠囊列 -->
+      <!-- Day Selector Pills -->
       <div id="day-selector" class="flex gap-2 overflow-x-auto no-scrollbar py-1"></div>
 
-      <!-- 選定日期詳細行程與時間軸 -->
+      <!-- Selected Day Content -->
       <div id="day-detail" class="space-y-3"></div>
 
     </section>
@@ -193,7 +192,7 @@
 
     <!-- ==================== TAB 3: WALLET ==================== -->
     <section id="tab-wallet" class="tab-panel space-y-4">
-      <!-- 計算機與自動匯率換算器 -->
+      <!-- Calculator & Converter -->
       <div class="bg-espresso text-ivory rounded-3xl p-4 shadow-soft">
         <div class="flex items-center justify-between mb-3">
           <div>
@@ -214,7 +213,7 @@
           </div>
         </div>
 
-        <!-- 計算機顯示螢幕 -->
+        <!-- Calc Display -->
         <div class="bg-black/30 rounded-2xl p-3 mb-3 border border-white/10">
           <div id="calc-expr" class="text-right text-xs text-sand/70 h-4 overflow-hidden">0</div>
           <div class="flex items-baseline justify-between mt-1">
@@ -227,7 +226,7 @@
           </div>
         </div>
 
-        <!-- 計算機按鍵面板 -->
+        <!-- Calc Keypad -->
         <div class="grid grid-cols-4 gap-2 text-base font-semibold">
           <button onclick="calcAction('C')" class="bg-roseclay/80 text-white py-2.5 rounded-xl active:scale-95">AC</button>
           <button onclick="calcAction('DEL')" class="bg-white/15 text-white py-2.5 rounded-xl active:scale-95"><i class="fa-solid fa-delete-left"></i></button>
@@ -257,7 +256,7 @@
         </button>
       </div>
 
-      <!-- 新增消費紀錄表單 -->
+      <!-- Add Expense Form -->
       <div class="bg-ivory border border-sand rounded-3xl p-4 shadow-soft space-y-3">
         <h3 class="font-serif font-bold text-base text-espresso flex items-center gap-2">
           <i class="fa-solid fa-receipt text-caramel"></i> 新增蜜月消費紀錄
@@ -294,7 +293,7 @@
         </div>
 
         <div id="photo-preview-wrap" class="hidden relative w-20 h-20 rounded-xl overflow-hidden border border-sand">
-          <img id="photo-preview" src="" alt="收據縮圖" class="w-full h-full object-cover" />
+          <img id="photo-preview" src="" class="w-full h-full object-cover" />
           <button onclick="clearPhoto()" class="absolute top-1 right-1 bg-black/60 text-white w-5 h-5 rounded-full text-[10px] flex items-center justify-center">✕</button>
         </div>
 
@@ -303,7 +302,7 @@
         </button>
       </div>
 
-      <!-- 消費歷史列表 -->
+      <!-- Expense History -->
       <div class="space-y-2.5">
         <div class="flex items-center justify-between px-1">
           <h3 class="font-serif font-bold text-sm text-espresso">消費歷史紀錄</h3>
@@ -315,7 +314,7 @@
 
     <!-- ==================== TAB 4: LISTS ==================== -->
     <section id="tab-lists" class="tab-panel space-y-4">
-      <!-- 行前準備 CheckList -->
+      <!-- Packing Checklist -->
       <div class="bg-ivory border border-sand rounded-3xl p-4 shadow-soft">
         <div class="flex items-center justify-between mb-2">
           <div>
@@ -330,7 +329,7 @@
         <div id="checklist-container" class="space-y-4"></div>
       </div>
 
-      <!-- 個人自由備忘錄 -->
+      <!-- Personal Memo -->
       <div class="bg-ivory border border-sand rounded-3xl p-4 shadow-soft space-y-3">
         <div>
           <h3 class="font-serif font-bold text-base text-espresso flex items-center gap-2">
@@ -346,9 +345,43 @@
       </div>
     </section>
 
+
+    <!-- ==================== TAB 5: SHOP ==================== -->
+    <section id="tab-shop" class="tab-panel space-y-4">
+      <div class="bg-ivory border border-sand rounded-3xl p-4 shadow-soft">
+        <div class="flex items-center justify-between mb-2">
+          <div>
+            <span class="text-[10px] tracking-[0.2em] text-caramel uppercase font-semibold">SHOPPING CHECKLIST</span>
+            <h2 class="font-serif font-bold text-lg text-espresso mt-0.5">奧捷必買伴手禮對照清單</h2>
+            <p class="text-[11px] text-mocha">逛街時隨時勾選核對，狀態自動永久保存</p>
+          </div>
+          <span id="shop-progress" class="bg-latte text-caramel text-xs font-bold px-3 py-1 rounded-full">0 / 0</span>
+        </div>
+        <div class="w-full bg-latte h-2 rounded-full overflow-hidden mb-4">
+          <div id="shop-bar" class="bg-caramel h-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <div id="shop-checklist-container" class="space-y-4"></div>
+      </div>
+
+      <!-- Free Input Wishlist -->
+      <div class="bg-ivory border border-sand rounded-3xl p-4 shadow-soft space-y-3">
+        <div>
+          <h3 class="font-serif font-bold text-base text-espresso flex items-center gap-2">
+            <i class="fa-solid fa-bag-shopping text-roseclay"></i> 想購買物品/食物
+          </h3>
+          <p class="text-[11px] text-mocha">自由輸入想買的東西或貼上網址（https://... 自動轉為可點擊連結按鈕）</p>
+        </div>
+        <div class="flex gap-2">
+          <input id="wish-item-input" type="text" placeholder="輸入想購買物品/食物或貼上商品網址..." class="flex-1 bg-cream border border-sand rounded-2xl px-3 py-2 text-sm focus:outline-none focus:border-caramel" />
+          <button onclick="addWishItem()" class="bg-caramel text-white px-4 py-2 rounded-2xl text-xs font-semibold active:scale-95">新增</button>
+        </div>
+        <div id="wish-item-list" class="space-y-2"></div>
+      </div>
+    </section>
+
     <!-- ==================== TAB 5: INFO ==================== -->
     <section id="tab-info" class="tab-panel space-y-4">
-      <!-- 當地天氣預報 -->
+      <!-- Weather -->
       <div class="bg-ivory border border-sand rounded-3xl p-4 shadow-soft space-y-3">
         <h2 class="font-serif font-bold text-base text-espresso flex items-center gap-2">
           <i class="fa-solid fa-snowflake text-caramel"></i> 奧捷冬季當地天氣預報
@@ -372,7 +405,7 @@
         </div>
       </div>
 
-      <!-- 緊急聯絡與駐外館處 -->
+      <!-- Emergency Contacts -->
       <div class="bg-ivory border border-sand rounded-3xl p-4 shadow-soft space-y-3">
         <h3 class="font-serif font-bold text-base text-espresso flex items-center gap-2">
           <i class="fa-solid fa-kit-medical text-roseclay"></i> 緊急聯絡與駐外館處（一鍵撥號）
@@ -409,7 +442,7 @@
         </div>
       </div>
 
-      <!-- 退稅與出入境重要提醒 -->
+      <!-- Travel Rules & Tax Refund -->
       <div class="bg-ivory border border-sand rounded-3xl p-4 shadow-soft space-y-2.5">
         <h3 class="font-serif font-bold text-base text-espresso flex items-center gap-2">
           <i class="fa-solid fa-passport text-caramel"></i> 退稅與出入境重要提醒
@@ -425,12 +458,12 @@
 
   </main>
 
-  <!-- Toast 提示 -->
+  <!-- Toast Notification -->
   <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-espresso text-white text-xs font-medium px-4 py-2 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200"></div>
 
-  <!-- 底部固定 5 大導覽列 -->
+  <!-- Bottom Navigation Bar -->
   <nav class="fixed bottom-0 inset-x-0 z-40 bg-ivory/95 backdrop-blur-md border-t border-sand safe-bottom">
-    <div class="max-w-lg mx-auto grid grid-cols-5 py-2">
+    <div class="max-w-lg mx-auto grid grid-cols-6 py-2">
       <button onclick="switchTab('plan')" id="nav-plan" class="nav-btn flex flex-col items-center gap-1 text-caramel font-bold">
         <i class="fa-solid fa-calendar-days text-base"></i>
         <span class="text-[10px] tracking-wider">PLAN</span>
@@ -447,6 +480,10 @@
         <i class="fa-solid fa-list-check text-base"></i>
         <span class="text-[10px] tracking-wider">LISTS</span>
       </button>
+      <button onclick="switchTab('shop')" id="nav-shop" class="nav-btn flex flex-col items-center gap-1 text-mocha">
+        <i class="fa-solid fa-bag-shopping text-base"></i>
+        <span class="text-[10px] tracking-wider">SHOP</span>
+      </button>
       <button onclick="switchTab('info')" id="nav-info" class="nav-btn flex flex-col items-center gap-1 text-mocha">
         <i class="fa-solid fa-circle-info text-base"></i>
         <span class="text-[10px] tracking-wider">INFO</span>
@@ -455,7 +492,7 @@
   </nav>
 
   <script>
-    // ==================== 四城住宿資料 ====================
+    // ==================== DATA ====================
     const HOTELS = [
       {
         city: '維也納（12/21–12/24｜3晚）',
@@ -491,7 +528,6 @@
       }
     ];
 
-    // ==================== 12 天每日行程與上車處導航資料 ====================
     const ITINERARY = [
       {
         id: 'd1',
@@ -507,15 +543,15 @@
         boardings: [
           { label: 'VAB 1 機場巴士上車處 (VIE)', query: 'Vienna Airport Bus Station VIE' },
           { label: '西站轉 U3 上車處 (Westbahnhof)', query: 'Wien Westbahnhof' },
-          { label: '住宿旁 U3 上車處 (Hütteldorfer Str.)', query: 'U3 Hütteldorfer Straße Wien' },
+          { label: '住宿旁 U3 上車處 (Hütteldorfer Str.)', url: 'https://maps.app.goo.gl/5RQs82a27TH2cVZHA' },
           { label: '10A 公車轉乘上車處 (Johnstraße U)', query: 'Johnstraße U Wien' }
         ],
         events: [
           {
             time: '06:50 – 09:30',
             tag: '抵達寄物',
-            title: '抵達維也納機場 & 前往住宿寄放行李',
-            desc: '搭 VAB 1 巴士抵維也納西站，轉 U3 地鐵前往 OLIVER comfy I Apartments 寄放行李（確認碼 6103935375, PIN 9115）。',
+            title: '抵達維也納機場 ➔ 公寓寄放行李',
+            desc: '確認碼 6103935375 (PIN 9115)，先寄放行李並稍作梳洗。',
             boardingLabel: '維也納機場 VAB 1 上車處（地圖）',
             boardingQuery: 'Vienna Airport Bus Station VIE',
             map: 'https://www.google.com/maps/search/?api=1&query=Gurkgasse+59+1140+Wien'
@@ -523,26 +559,26 @@
           {
             time: '11:30 – 13:00',
             tag: '道地午餐',
-            title: 'Da Ferdinando 義式餐廳午餐',
-            desc: '美泉宮周邊高評價手工披薩與義大利麵，週一正常營業補充體力。',
+            title: '午餐：Da Ferdinando 義式料理',
+            desc: '美泉宮旁高評價家庭義式料理，週一正常營業。',
             boardingLabel: '住宿旁 U3 上車處（地圖）',
-            boardingQuery: 'U3 Hütteldorfer Straße Wien',
+            boardingUrl: 'https://maps.app.goo.gl/5RQs82a27TH2cVZHA',
             map: 'https://maps.app.goo.gl/7vxuZvPnfRcK6voK8'
           },
           {
             time: '13:30 – 18:00',
             tag: '皇家市集',
-            title: '美泉宮花園 & 皇家聖誕市集',
-            desc: '漫步後花園與凱旋門山坡（免費），10:00–21:00 逛廣場聖誕市集喝熱紅酒（杯子押金約 €4–5）。',
+            title: '美泉宮花園 ＆ 皇家聖誕市集',
+            desc: '花園免費散步，10:00–21:00 市集喝熱紅酒（杯子押金約 €4–5）。',
             map: 'https://maps.app.goo.gl/f9AqZHGtqez3cMbq7'
           },
           {
             time: '18:30 – 19:30',
             tag: '超市採買',
             title: '西站 BILLA PLUS 超市採買',
-            desc: '20:00 關門，採買未來三天早餐食材與飲水，結束後搭 U3 回公寓入住。',
+            desc: '20:00 關門，順路採買未來三天早餐食材、優格、氣泡水與 Manner 威化餅零食。',
             boardingLabel: '美泉宮往西站上車處（地圖）',
-            boardingQuery: 'Schloss Schönbrunn Wien',
+            boardingUrl: 'https://maps.app.goo.gl/vEJcmn6NfeFnPqk36',
             map: 'https://maps.app.goo.gl/SMJ22WfC183wE6796'
           }
         ]
@@ -552,17 +588,17 @@
         shortDate: '12/22',
         weekday: '週二',
         city: '維也納 ⇄ Parndorf',
-        title: 'Outlet 全日購物 & 百年水煮牛肉晚宴',
+        title: 'Outlet 全日購物 ＆ 百年水煮牛肉晚宴',
         alerts: [
-          '🚌 10:30 Opernring 3–5 專車出發（10:15 前報到）',
+          '🚌 10:30 Opernring 3 專車出發（10:15 前報到）',
           '🍽️ 18:30 已訂位 Plachutta Wollzeile（編號 33F27E07）'
         ],
         transit: '【方案 A】07:40 公寓出發搭 U3（往 Simmering）坐 4 站至 Zieglergasse 吃早餐；09:25 步行至 Neubaugasse 搭 U3 坐 2 站至 Volkstheater 轉 U2（往 Karlsplatz）坐 2 站至 Karlsplatz 站。',
         boardings: [
-          { label: '07:45 U3 上車處 (Hütteldorfer Str.)', query: 'U3 Hütteldorfer Straße Wien' },
+          { label: '07:45 U3 上車處 (Hütteldorfer Str.)', url: 'https://maps.app.goo.gl/DgaLoHp3N9G9THnL9' },
           { label: '09:31 U3 上車處 (Neubaugasse)', query: 'U3 Neubaugasse Wien' },
           { label: 'U2 轉乘上車處 (Volkstheater)', query: 'Volkstheater Wien' },
-          { label: '10:30 Outlet 專車上車處 (Opernring 3–5)', query: 'Opernring 3-5 1010 Wien' },
+          { label: '10:30 Outlet 專車上車處 (Opernring 3)', url: 'https://maps.app.goo.gl/MzFFStpHcXAWvFk9A' },
           { label: '17:00 Outlet 回程上車處 (Dyson 旁)', query: 'Designer Outlet Parndorf' },
           { label: '晚間市集回程上車處 (Rathausplatz)', query: 'Rathausplatz Wien' }
         ],
@@ -571,9 +607,9 @@
             time: '08:00 – 09:25',
             tag: '早午餐',
             title: '早餐：Das Vivet 精品早午餐',
-            desc: '07:40 出發搭 U3 直達，平日 08:00 開門直接入座免排隊。',
+            desc: '08:00 開門直接入座免排隊。',
             boardingLabel: '07:45 住宿旁 U3 上車處（地圖）',
-            boardingQuery: 'U3 Hütteldorfer Straße Wien',
+            boardingUrl: 'https://maps.app.goo.gl/DgaLoHp3N9G9THnL9',
             map: 'https://maps.app.goo.gl/1NBookpbB3vScU3s5'
           },
           {
@@ -582,7 +618,7 @@
             title: 'Parndorf Designer Outlet 購物',
             desc: '去程票 G0CCYC01YJC｜回程 17:00 票 G0CCY541YJB（滿 €75.01 記得開退稅單）。',
             boardingLabel: '10:30 歌劇院對面專車上車處（地圖）',
-            boardingQuery: 'Opernring 3-5 1010 Wien',
+            boardingUrl: 'https://maps.app.goo.gl/MzFFStpHcXAWvFk9A',
             map: 'https://www.google.com/maps/search/?api=1&query=Designer+Outlet+Parndorf'
           },
           {
@@ -590,18 +626,18 @@
             tag: '已訂位',
             title: '晚餐：Plachutta Wollzeile（已訂位）',
             desc: '18:00 Opernring 下車直接步行 12 分鐘赴約，戰利品可寄放餐廳衣帽間。',
-            boardingLabel: '17:00 Outlet 回程 Dyson 旁上車處（地圖）',
-            boardingQuery: 'Designer Outlet Parndorf',
+            boardingLabel: 'outlet下車前往餐廳',
+            boardingUrl: 'https://maps.app.goo.gl/cLDnVx1GT7TGK4H5A',
             map: 'https://maps.app.goo.gl/v54dJDe6QvADsFrv9?g_st=ic'
           },
           {
             time: '20:15 – 21:30',
             tag: '聖誕夜景',
-            title: '史蒂芬大教堂夜景 & 市政廳聖誕市集',
+            title: '史蒂芬大教堂夜景 ＆ 市政廳聖誕市集',
             desc: '市政廳市集明日即將結束，今晚看燈飾最浪漫。',
-            boardingLabel: '晚間市政廳回住宿地鐵上車處（地圖）',
+            boardingLabel: '晚間回住宿地鐵上車處（地圖）',
             boardingQuery: 'Rathausplatz Wien',
-            map: 'https://www.google.com/maps/search/?api=1&query=Rathausplatz+Wien'
+            map: 'https://maps.app.goo.gl/DcrdJXPT8g3qgKzY6'
           }
         ]
       },
@@ -610,17 +646,16 @@
         shortDate: '12/23',
         weekday: '週三',
         city: '維也納第一區 ➔ 第七區',
-        title: '酸種麵包、沃蒂夫教堂 & 精品購物街散步',
+        title: '酸種麵包、沃蒂夫教堂 ＆ 精品購物街散步',
         alerts: [
           '🍽️ 17:30 已訂位 Das Käuzchen 晚餐',
           '🛒 19:15 務必去西站超市買齊 12/24–26 聖誕乾糧！'
         ],
         transit: '【07:55 出發】Hütteldorfer Straße 搭 U3（往 Simmering）坐 8 站直達 Stephansplatz 站，往 Wollzeile 出口步行 3 分鐘即達 Öfferl。',
         boardings: [
-          { label: '07:55 U3 上車處 (Hütteldorfer Str.)', query: 'U3 Hütteldorfer Straße Wien' },
+          { label: '07:55 U3 上車處 (Hütteldorfer Str.)', url: 'https://maps.app.goo.gl/bUT2tcHtSRvLFXtX7' },
           { label: '午後往第 7 區 U3 上車處 (Stephansplatz)', query: 'Stephansplatz Wien' },
-          { label: '晚餐後往西站 U3 上車處 (Neubaugasse)', query: 'U3 Neubaugasse Wien' },
-          { label: '採買後回住宿 U3 上車處 (Westbahnhof)', query: 'Wien Westbahnhof' }
+          { label: '晚餐後往西站 U3 上車處 (Neubaugasse)', url: 'https://maps.app.goo.gl/HVJ2UYZBYyYpZp698' }
         ],
         events: [
           {
@@ -629,14 +664,14 @@
             title: '早餐：Öfferl - Wollzeile 31',
             desc: '建議 08:15–08:30 抵達免排隊，享用有機手工酸種麵包。',
             boardingLabel: '07:55 住宿旁 U3 上車處（地圖）',
-            boardingQuery: 'U3 Hütteldorfer Straße Wien',
-            map: 'https://maps.app.goo.gl/SgjyFq7v12xdUNVa7?g_st=ic'
+            boardingUrl: 'https://maps.app.goo.gl/bUT2tcHtSRvLFXtX7',
+            map: 'https://maps.app.goo.gl/BW2yph4WRJGPs87C8'
           },
           {
             time: '09:30 – 11:45',
             tag: '經典地標',
             title: '史蒂芬大教堂 ➔ 霍夫堡 ➔ 沃蒂夫教堂',
-            desc: '沿格拉本大街、霍夫堡外觀、人民公園一路散步至沃蒂夫教堂（10:00 開放）。',
+            desc: '沿格拉本大街（順路逛 Julius Meinl 小紅帽咖啡旗艦店、Manner 粉紅旗艦店）、霍夫堡外觀一路散步至沃蒂夫教堂。',
             map: 'https://www.google.com/maps/search/?api=1&query=Votivkirche+Wien'
           },
           {
@@ -650,8 +685,8 @@
             time: '13:30 – 17:15',
             tag: '方案一逛街',
             title: '克恩滕大街 ➔ 瑪利亞希爾夫大街逛街',
-            desc: '從第一區行人徒步區逛到第 7 區購物大道，買藥妝（dm/BIPA）與看聖誕櫥窗，輕鬆不趕路。',
-            boardingLabel: '往第 7 區 U3 上車處 Stephansplatz（地圖）',
+            desc: '順路逛 Swarovski 施華洛世奇旗艦店，再到第 7 區購物大道掃貨 dm/BIPA 藥妝（Balea 安瓶、發泡錠、護手霜）。',
+            boardingLabel: '往第 7 區 U3 上車處（地圖）',
             boardingQuery: 'Stephansplatz Wien',
             map: 'https://www.google.com/maps/search/?api=1&query=Mariahilfer+Stra%C3%9Fe+Wien'
           },
@@ -666,9 +701,9 @@
             time: '19:15 – 19:50',
             tag: '重要採買',
             title: '西站 BILLA PLUS 聖誕假期大採買',
-            desc: '奧地利 12/24 午後及 12/25–26 超市全休，今晚買齊未來三天早餐與零食。',
+            desc: '奧地利 12/24 午後及 12/25–26 超市全休，今晚買齊未來三天早餐食材、優格與零食。',
             boardingLabel: '晚餐後往西站 U3 上車處 Neubaugasse（地圖）',
-            boardingQuery: 'U3 Neubaugasse Wien',
+            boardingUrl: 'https://maps.app.goo.gl/HVJ2UYZBYyYpZp698',
             map: 'https://maps.app.goo.gl/SMJ22WfC183wE6796'
           }
         ]
@@ -678,16 +713,16 @@
         shortDate: '12/24',
         weekday: '週四平安夜',
         city: '維也納 ➔ 薩爾斯堡',
-        title: '西鐵高速列車 & 平安夜莫札特古城巡禮',
+        title: '西鐵高速列車 ＆ 平安夜莫札特古城巡禮',
         alerts: [
           '🚆 08:38 WESTbahn 906（車廂15下層 514C/514D）',
           '🍽️ 17:00 已訂位 Il Sole Salzburg 平安夜晚餐'
         ],
         transit: '【維也納】06:50 搭 U3（往 Simmering）至西站。【薩爾斯堡】11:08 抵達即啟用電子旅客交通卡！車站前搭 Obus 4 號電車（往 Liefering）坐 6 站至 Lieferinger Spitz 站。',
         boardings: [
-          { label: '06:50 維也納 U3 上車處 (Hütteldorfer Str.)', query: 'U3 Hütteldorfer Straße Wien' },
-          { label: '08:38 WESTbahn 上車處 (Wien Westbahnhof)', query: 'Wien Westbahnhof' },
-          { label: '11:08 Obus 4 號上車處 (Salzburg Hbf 廣場)', query: 'Salzburg Hauptbahnhof Südtiroler Platz' },
+          { label: '06:50 維也納 U3 上車處 (Hütteldorfer Str.)', url: 'https://maps.app.goo.gl/XWD7MwmZTURjsYvcA' },
+          { label: '08:38 WESTbahn 上車處 (Wien Westbahnhof)', url: 'https://maps.app.goo.gl/YfuJbmrfR9YY3uaM6' },
+          { label: '11:08 Obus 4 號上車處 (Salzburg Hbf 廣場)', url: 'https://maps.app.goo.gl/3Bq5UQC59USVoASVA' },
           { label: '飯店旁 Obus 4 號上車處 (Lieferinger Spitz)', query: 'Salzburg Lieferinger Spitz' },
           { label: 'Europark 往舊城 Obus 1 號上車處', query: 'Europark Salzburg' }
         ],
@@ -698,7 +733,7 @@
             title: 'WESTbahn 906 前往薩爾斯堡',
             desc: 'Trainline PNR：4VN4JQ｜車程 2.5 小時直達。',
             boardingLabel: '08:38 維也納西站上車處（地圖）',
-            boardingQuery: 'Wien Westbahnhof',
+            boardingUrl: 'https://maps.app.goo.gl/YfuJbmrfR9YY3uaM6',
             map: 'https://www.google.com/maps/search/?api=1&query=Salzburg+Hauptbahnhof'
           },
           {
@@ -707,14 +742,14 @@
             title: '飯店寄放行李 ➔ 衝 Europark Interspar 超市',
             desc: 'Agoda 1710758743｜平安夜超市 13:00–14:00 準時打烊，務必先補齊明早早餐！',
             boardingLabel: '11:08 車站前 Obus 4 號上車處（地圖）',
-            boardingQuery: 'Salzburg Hauptbahnhof Südtiroler Platz',
+            boardingUrl: 'https://maps.app.goo.gl/3Bq5UQC59USVoASVA',
             map: 'https://maps.app.goo.gl/UDrvfWNGdTSoRigF8'
           },
           {
             time: '13:30 – 16:30',
             tag: '古城漫步',
             title: '米拉貝爾花園 ➔ 糧食胡同 ➔ 聖誕市集',
-            desc: '逛莫札特出生地與主教宮廣場市集，感受平安夜鐘聲氛圍。',
+            desc: '逛莫札特出生地、皇家莫札特巧克力球與主教宮廣場市集，感受平安夜鐘聲氛圍。',
             boardingLabel: 'Europark 往舊城 Obus 1 號上車處（地圖）',
             boardingQuery: 'Europark Salzburg',
             map: 'https://www.google.com/maps/search/?api=1&query=Getreidegasse+Salzburg'
@@ -733,7 +768,7 @@
         shortDate: '12/25',
         weekday: '週五聖誕節',
         city: '哈修塔特一日遊',
-        title: '世界最美湖畔仙境 & 百年啤酒餐廳聖誕大餐',
+        title: '世界最美湖畔仙境 ＆ 百年啤酒餐廳聖誕大餐',
         alerts: [
           '🚌 07:45 飯店搭 4 號電車 ➔ 08:30 轉 150X 公車',
           '🍽️ 18:30 已訂位 Braurestaurant IMLAUER'
@@ -741,28 +776,19 @@
         transit: '【去程】07:45 Lieferinger Spitz 搭 Obus 4 號（往 Mayrwies/Zentrum）至 Salzburg Hbf ➔ 08:30 轉 150X 公車至 Bad Ischl（交通卡全免費）➔ 10:04 REX 70 火車＋渡輪（渡輪來回 €8/人僅收現金）。',
         boardings: [
           { label: '07:45 飯店旁 Obus 4 號上車處', query: 'Salzburg Lieferinger Spitz' },
-          { label: '08:30 150X 公車上車處 (Salzburg Hbf)', query: 'Salzburg Hauptbahnhof' },
+          { label: '08:30 150X 公車上車處 (Salzburg Hbf)', url: 'https://maps.app.goo.gl/SAowA1caZQXUHSwq6' },
           { label: '10:04 REX 70 火車上車處 (Bad Ischl Bf)', query: 'Bad Ischl Bahnhof' },
           { label: '去程渡輪碼頭上車處 (Hallstatt Bahnhof)', query: 'Hallstatt Bahnhof Schiffstation' },
           { label: '15:15 回程渡輪碼頭上車處 (Hallstatt Markt)', query: 'Hallstatt Markt Schiffstation' }
         ],
         events: [
           {
-            time: '07:45 – 10:30',
-            tag: '大眾運輸',
-            title: 'Obus 4 號 ➔ 150X 公車 ➔ REX 70 火車轉渡輪',
-            desc: '08:30 Salzburg Hbf 搭 150X（09:43 抵 Bad Ischl），轉 10:04 REX 70 火車至 Hallstatt 站轉乘渡輪。',
-            boardingLabel: '07:45 飯店旁 Obus 4 號上車處（地圖）',
-            boardingQuery: 'Salzburg Lieferinger Spitz',
-            map: 'https://www.google.com/maps/search/?api=1&query=Bad+Ischl+Bahnhof'
-          },
-          {
             time: '10:30 – 15:15',
             tag: '世界遺產',
-            title: '哈修塔特湖畔漫步 & 明信片經典觀景點',
+            title: '哈修塔特湖畔漫步 ＆ 明信片經典觀景點',
             desc: '聖誕節遊客稀少最寧靜！可詢問 Seehotel Grüner Baum / Heritage Hotel 餐廳或湖畔野餐，15:15 搭船離開。',
-            boardingLabel: '去程渡輪碼頭 Hallstatt Bahnhof（地圖）',
-            boardingQuery: 'Hallstatt Bahnhof Schiffstation',
+            boardingLabel: '08:30 薩爾斯堡車站 150X 上車處（地圖）',
+            boardingUrl: 'https://maps.app.goo.gl/SAowA1caZQXUHSwq6',
             map: 'https://www.google.com/maps/search/?api=1&query=Hallstatt+Viewpoint'
           },
           {
@@ -784,29 +810,29 @@
         title: '跨國前進波希米亞童話小鎮・中世紀地窖烤肉',
         alerts: [
           '🚆 12:07 ÖBB 火車（0330 7303 4485 6201）➔ 林茲',
-          '🚌 14:30 FlixBus ➔ 15:55 抵 CK 小鎮｜🍽️ 18:30 地窖烤肉'
+          '🚌 14:30 FlixBus ➔ 15:55 抵 CK 小鎮｜18:30 地窖烤肉'
         ],
         transit: '10:45 退房搭 Obus 4 號（往 Zentrum）至 Salzburg Hbf ➔ 12:07–13:14 搭 ÖBB 至 Linz Hbf ➔ 步行 6 分鐘至 Linz Wissensturm 巴士站轉 14:30 FlixBus ➔ 15:55 於「381 01 Český Krumlov 1, 捷克」下車步行 6–8 分鐘至民宿。',
         boardings: [
-          { label: '10:45 飯店旁 Obus 4 號上車處', query: 'Salzburg Lieferinger Spitz' },
-          { label: '12:07 ÖBB 火車上車處 (Salzburg Hbf)', query: 'Salzburg Hauptbahnhof' },
+          { label: '10:45 飯店旁 Obus 4 號上車處', url: 'https://maps.app.goo.gl/CtNtfQ9UWgrDC4Y5A' },
+          { label: '12:07 ÖBB 火車上車處 (Salzburg Hbf)', url: 'https://maps.app.goo.gl/sM1Snx4EtGyWnsy77' },
           { label: '14:30 FlixBus 上車處 (Linz Wissensturm)', query: 'Linz Wissensturm Busterminal' },
           { label: '15:55 CK 小鎮下車處 (381 01 Český Krumlov 1)', query: '381 01 Český Krumlov 1' }
         ],
         events: [
           {
-            time: '08:30 – 10:45',
+            time: '08:30 – 10:30',
             tag: '飯店早餐',
-            title: '飯店享用加訂早餐 & 退房前往車站',
+            title: '飯店享用加訂早餐 ＆ 退房前往車站',
             desc: '已加訂飯店雙人早餐，11:05 到車站買林茲午餐。',
             boardingLabel: '10:45 飯店旁 Obus 4 號上車處（地圖）',
-            boardingQuery: 'Salzburg Lieferinger Spitz',
-            map: 'https://www.google.com/maps/search/?api=1&query=Salzburg+Hauptbahnhof'
+            boardingUrl: 'https://maps.app.goo.gl/CtNtfQ9UWgrDC4Y5A',
+            map: 'https://maps.app.goo.gl/sM1Snx4EtGyWnsy77'
           },
           {
             time: '12:07 – 15:55',
             tag: '跨國轉乘',
-            title: 'ÖBB 火車轉 14:30 FlixBus 前往 CK 小鎮',
+            title: 'ÖBB 火車轉 FlixBus 前往 CK 小鎮',
             desc: '14:30 林茲巴士總站發車，15:55 於「381 01 Český Krumlov 1, 捷克」下車步行 6–8 分鐘至民宿。',
             boardingLabel: '14:30 林茲 FlixBus 上車處（地圖）',
             boardingQuery: 'Linz Wissensturm Busterminal',
@@ -815,7 +841,7 @@
           {
             time: '16:05 – 18:15',
             tag: '童話夜遊',
-            title: 'Vila Vyšehrad 入住 & CK 小鎮黃昏夜遊',
+            title: 'Vila Vyšehrad 入住 ＆ CK 小鎮黃昏夜遊',
             desc: '確認碼 6187261410 (PIN 8581)，散步理髮師橋與協和廣場點燈。',
             map: 'https://www.google.com/maps/search/?api=1&query=Vila+Vy%C5%A1ehrad+%C4%8Cesk%C3%BD+Krumlov'
           },
@@ -824,7 +850,7 @@
             tag: '已訂位',
             title: '晚餐：Krčma v Šatlavské ulici（已訂位）',
             desc: 'CK 最傳奇中世紀地窖炭火烤豬腳、烤肉拼盤與黑啤。',
-            map: 'https://maps.app.goo.gl/uL3oH8x2Y2J1xP9A8'
+            map: 'https://maps.app.goo.gl/t4kwyti8CHpuXJK9A'
           }
         ]
       },
@@ -833,23 +859,23 @@
         shortDate: '12/27',
         weekday: '週日',
         city: 'CK 小鎮 ➔ 布拉格',
-        title: '日光城堡全景 & 進駐百塔之城布拉格',
+        title: '日光城堡全景 ＆ 進駐百塔之城布拉格',
         alerts: [
           '🚌 14:05 RegioJet（票號 9258106090，下層 11/12 號座）',
           '🍽️ 18:45 已訂位 Pasta Fresca（編號 BX9HVG7Q）'
         ],
-        transit: '【進布拉格】16:45 抵 Na Knížecí 後用 Bolt 叫車至 Podolí 民宿（約 10 分鐘）。【17:30 啟用 PID 72h 票（330 CZK）】於 Podolská vodárna 搭 17 號電車（往 Vozovna Kobylisy）進老城區。',
+        transit: '【進布拉格】16:45 抵 Na Knížecí 後用 Bolt 叫車至 Podolí 民宿（約 10 分鐘）。【17:30 啟用 PID 72h 票（330 CZK）】於 Kublov 搭 17 號電車（往 Vozovna Kobylisy）進老城區。',
         boardings: [
-          { label: '14:05 RegioJet 上車處 (CK Špičák 第1月台)', query: 'Český Krumlov Špičák' },
+          { label: '14:05 RegioJet 上車處 (CK Špičák 第1月台)', url: 'https://maps.app.goo.gl/jB2aZny3quQtSD838' },
           { label: '16:45 布拉格下車 / Bolt 叫車處 (Na Knížecí)', query: 'Praha Na Knížecí' },
-          { label: '17:30 住宿旁 17 號電車上車處 (Podolská vodárna)', query: 'Podolská vodárna Praha' }
+          { label: '17:30 住宿旁 17 號電車上車處 (Kublov)', url: 'https://maps.app.goo.gl/vNNCm3rMqe5QLspP7' }
         ],
         events: [
           {
             time: '09:00 – 13:30',
             tag: '日光城堡',
-            title: 'CK 城堡觀景台、斗篷橋 & Švejk 午餐',
-            desc: '上午拍日光版紅屋頂河灣，11:30 吃好兵帥克傳統料理，13:30 拿行李步行至 Špičák 站。',
+            title: 'CK 城堡觀景台、斗篷橋 ＆ Švejk 午餐',
+            desc: '上午拍日光版紅屋頂河灣（順路可逛 Koh-i-Noor 刺蝟色鉛筆專賣店），11:30 吃好兵帥克料理，13:30 拿行李步行至 Špičák 站。',
             map: 'https://maps.app.goo.gl/9zWriPqQReZcQvbMA'
           },
           {
@@ -858,16 +884,16 @@
             title: 'RegioJet 巴士赴布拉格 ➔ Airbnb 入住',
             desc: 'Airbnb 確認碼 HM5YCYJEQ9，放完行李 17:30 啟用 72h 交通票。',
             boardingLabel: '14:05 CK Špičák 第1月台上車處（地圖）',
-            boardingQuery: 'Český Krumlov Špičák',
+            boardingUrl: 'https://maps.app.goo.gl/jB2aZny3quQtSD838',
             map: 'https://www.google.com/maps/search/?api=1&query=Podolsk%C3%A1+86+147+00+Praha+4'
           },
           {
             time: '18:45 – 21:30',
             tag: '已訂位',
             title: 'Pasta Fresca 晚餐（已訂位）➔ 老城廣場市集',
-            desc: '吃手工義大利麵後散步老城廣場吃現烤肉桂煙囪捲＋BILLA 採買（全刷卡，明早再換克朗）。',
+            desc: '吃手工義大利麵後散步老城廣場吃現烤肉桂煙囪捲＋順路逛老城區 BILLA 集中採買捷克伴手禮（溫泉餅、學生巧克力、花果茶，全刷卡超方便）。',
             boardingLabel: '17:30 住宿旁 17 號電車上車處（地圖）',
-            boardingQuery: 'Podolská vodárna Praha',
+            boardingUrl: 'https://maps.app.goo.gl/vNNCm3rMqe5QLspP7',
             map: 'https://maps.app.goo.gl/qPQ1X3kvouzyXfa58?g_st=ic'
           }
         ]
@@ -876,16 +902,16 @@
         id: 'd8',
         shortDate: '12/28',
         weekday: '週一',
-        city: '布拉格老城 & 查理大橋',
-        title: '天文鐘、猶太區換匯、冰淇淋煙囪捲 & 河粉暖胃',
+        city: '布拉格老城 ＆ 查理大橋',
+        title: '天文鐘、猶太區漫步、冰淇淋煙囪捲 ＆ 河粉暖胃',
         alerts: [
-          '💱 上午順路至 Kaprova 14/13 Exchange.cz 換克朗（€85–100）',
-          '🍦 必吃 Trdelník & Coffee & Good Food 冰淇淋煙囪捲'
+          '🛍️ 提恩教堂後方順路逛 Botanicus 菠丹妮總店 ＆ Manufaktura 蔓菲蘿',
+          '🍦 必吃 Trdelník & Coffee ＆ Good Food 冰淇淋煙囪捲'
         ],
-        transit: '08:35 於 Podolská vodárna 搭 17 號電車（往 Vozovna Kobylisy，北向沿河行駛）坐 6 站至 Národní divadlo 或 Staroměstská 站。',
+        transit: '08:35 於 Kublov 搭 17 號電車（往 Vozovna Kobylisy，北向沿河行駛）坐 6 站至 Národní divadlo 或 Staroměstská 站。',
         boardings: [
-          { label: '08:35 住宿旁 17 號電車上車處 (Podolská vodárna)', query: 'Podolská vodárna Praha' },
-          { label: '傍晚回程 17 號電車上車處 (Staroměstská)', query: 'Staroměstská Praha' }
+          { label: '08:35 住宿旁 17 號電車上車處 (Kublov)', url: 'https://maps.app.goo.gl/tt7PEfTANsPARRmE6' },
+          { label: '傍晚回程 17 號電車上車處 (Karlovo náměstí)', url: 'https://maps.app.goo.gl/vNNCm3rMqe5QLspP7' }
         ],
         events: [
           {
@@ -894,31 +920,31 @@
             title: '早餐：Venue 人氣厚鬆餅早午餐',
             desc: '哈維爾市集旁超人氣早午餐與精品咖啡。',
             boardingLabel: '08:35 住宿旁 17 號電車上車處（地圖）',
-            boardingQuery: 'Podolská vodárna Praha',
+            boardingUrl: 'https://maps.app.goo.gl/tt7PEfTANsPARRmE6',
             map: 'https://maps.app.goo.gl/L4EmHkmrFKrY9UGe6?g_st=ic'
           },
           {
             time: '10:30 – 13:30',
-            tag: '換匯與漫步',
-            title: '老城廣場天文鐘 ➔ Exchange.cz 換匯 ➔ 猶太區',
-            desc: '順路至 Kaprova 14/13 誠實換匯所換約 2,000–2,500 CZK，並品嚐 Trdelník & Coffee 肉桂煙囪捲。',
-            map: 'https://maps.app.goo.gl/7CQjxJwzJ8UvCwkv5?g_st=ic'
+            tag: '經典漫步',
+            title: '老城廣場天文鐘 ➔ 猶太區散步',
+            desc: '欣賞整點天文鐘報時、散步猶太區與提恩教堂周邊（順路逛菠丹妮總店、蔓菲蘿），品嚐 Trdelník & Coffee 肉桂煙囪捲。',
+            map: 'https://maps.app.goo.gl/cBMsrX3PDx5rFNGn7'
           },
           {
             time: '14:00 – 17:00',
             tag: '查理大橋',
-            title: '查理大橋漫步 & 創意冰淇淋煙囪捲',
+            title: '查理大橋漫步 ＆ 創意冰淇淋煙囪捲',
             desc: '打卡查理大橋雕像與小城區河畔，推薦 Good Food Coffee and Bakery 或 Angelato 冰淇淋。',
-            map: 'https://maps.app.goo.gl/y7u4oG6kC5N2J8V19'
+            map: 'https://maps.app.goo.gl/3vt7Mi157Xd3Gih79'
           },
           {
             time: '18:00 – 19:30',
             tag: '暖胃河粉',
             title: '晚餐：Năm - Viet Kitchen 越南河粉',
             desc: '熱騰騰牛肉河粉與越式春捲，亞洲胃暖胃首選。',
-            boardingLabel: '傍晚回程 17 號電車上車處 Staroměstská（地圖）',
-            boardingQuery: 'Staroměstská Praha',
-            map: 'https://maps.app.goo.gl/R2w8K9m4N5P7Q1X3A'
+            boardingLabel: '傍晚回程 17 號電車上車處 Karlovo náměstí（地圖）',
+            boardingUrl: 'https://maps.app.goo.gl/vNNCm3rMqe5QLspP7',
+            map: 'https://maps.app.goo.gl/TgeiXr3AZvu4Z8KZ9'
           }
         ]
       },
@@ -926,15 +952,15 @@
         id: 'd9',
         shortDate: '12/29',
         weekday: '週二',
-        city: '佩特任山 & 布拉格城堡',
+        city: '佩特任山 ＆ 布拉格城堡',
         title: '免費纜車登頂俯瞰紅屋頂・順坡漫遊城堡區',
         alerts: [
           '🚡 持 PID 72h 交通票搭乘佩特任山纜車完全免費！',
           '🏰 建議預約 Lobkowicz 皇宮露台午餐'
         ],
-        transit: '09:05 Podolská vodárna 搭 17 號電車至 Jiráskovo náměstí ➔ 轉 22/23 號電車（往 Bílá Hora）坐 2 站至 Újezd 站搭纜車上山。',
+        transit: '09:05 Kublov 搭 17 號電車至 Jiráskovo náměstí ➔ 轉 22/23 號電車（往 Bílá Hora）坐 2 站至 Újezd 站搭纜車上山。',
         boardings: [
-          { label: '09:05 住宿旁 17 號電車上車處 (Podolská vodárna)', query: 'Podolská vodárna Praha' },
+          { label: '09:05 住宿旁 17 號電車上車處 (Kublov)', url: 'https://maps.app.goo.gl/z9y6tTd96aJ1G56WA' },
           { label: '22/23 號電車轉乘上車處 (Jiráskovo náměstí)', query: 'Jiráskovo náměstí Praha' },
           { label: '佩特任山纜車山下站上車處 (Újezd)', query: 'Lanovka na Petřín Újezd' },
           { label: '傍晚小城區回程上車處 (Malostranské náměstí)', query: 'Malostranské náměstí Praha' }
@@ -945,14 +971,14 @@
             tag: '免費纜車',
             title: '佩特任山纜車 ➔ 瞭望塔 ➔ 斯特拉霍夫修道院',
             desc: '從山頂一路順坡往下走最省力，俯瞰整個布拉格金色紅屋頂。',
-            boardingLabel: '佩特任山纜車山下站 Újezd 上車處（地圖）',
+            boardingLabel: '佩特任山纜車山下站上車處（地圖）',
             boardingQuery: 'Lanovka na Petřín Újezd',
             map: 'https://www.google.com/maps/search/?api=1&query=Pet%C5%99%C3%ADn+Lookout+Tower'
           },
           {
             time: '12:00 – 16:30',
             tag: '城堡區',
-            title: '布拉格城堡區（聖維特大教堂）& 皇宮露台午餐',
+            title: '布拉格城堡區（聖維特大教堂）＆ 皇宮露台午餐',
             desc: '午餐推薦 Lobkowicz Palace Restaurant 全景露台，午後沿階梯散步至列儂牆。',
             map: 'https://maps.app.goo.gl/vXgBfky1Va5JZ5MX8'
           },
@@ -971,17 +997,17 @@
         id: 'd10',
         shortDate: '12/30',
         weekday: '週三',
-        city: '布拉格新城 & 高堡區',
+        city: '布拉格新城 ＆ 高堡區',
         title: '世界最美帝國咖啡館・伴手禮採買・高堡黃昏',
         alerts: [
           '⏰ PID 72h 交通票於今日 17:30 到期',
-          '🛍️ 菠丹妮、蔓菲蘿、旋轉卡夫卡頭像集中採買'
+          '🛍️ 菠丹妮、蔓菲蘿、刺蝟色鉛筆、Moser 水晶與 BILLA 超市集中採買'
         ],
-        transit: '09:05 Podolská vodárna 搭 3 號電車（往 Březiněveská / Kobylisy）坐 8 站一車直達 Masarykovo nádraží 站即達帝國咖啡館。',
+        transit: '09:05 Kublov 搭 3 號電車（往 Březiněveská / Kobylisy）坐 8 站一車直達 Masarykovo nádraží 站即達帝國咖啡館。',
         boardings: [
-          { label: '09:05 住宿旁 3 號電車上車處 (Podolská vodárna)', query: 'Podolská vodárna Praha' },
+          { label: '09:05 住宿旁 3 號電車上車處 (Kublov)', url: 'https://maps.app.goo.gl/5tDrycKhYUiUBLqB9' },
           { label: '午後往高堡 3 號電車上車處 (Václavské náměstí)', query: 'Václavské náměstí Praha' },
-          { label: '高堡區回程上車處 (Albertov)', query: 'Albertov Praha' }
+          { label: '高堡區回程上車處 (Lazarská)', url: 'https://maps.app.goo.gl/VxM7UW6T1Niie4u38' }
         ],
         events: [
           {
@@ -990,15 +1016,18 @@
             title: '早午餐：Café Imperial 百年帝國咖啡館',
             desc: '必點班尼迪克蛋、帝國經典早餐套餐與維也納牛奶咖啡。',
             boardingLabel: '09:05 住宿旁 3 號電車上車處（地圖）',
-            boardingQuery: 'Podolská vodárna Praha',
-            map: 'https://maps.app.goo.gl/DMRLVgCeo2nJUbeh8?g_st=ic'
+            boardingUrl: 'https://maps.app.goo.gl/5tDrycKhYUiUBLqB9',
+            map: 'https://maps.app.goo.gl/p9ewkWYXcEc5rxXUA'
           },
           {
             time: '11:30 – 14:30',
             tag: '伴手禮採買',
-            title: '瓦茨拉夫廣場 & Quadrio 百貨伴手禮採買',
-            desc: '看旋轉卡夫卡頭像雕像、買菠丹妮與蔓菲蘿，順路吃 Krusta Artisan Bakery 精緻煙囪捲。',
-            map: 'https://www.google.com/maps/search/?api=1&query=Quadrio+Praha'
+            title: '瓦茨拉夫廣場 ＆ Quadrio 百貨伴手禮採買',
+            desc: '看旋轉卡夫卡頭像、採買菠丹妮、蔓菲蘿、Koh-i-Noor 刺蝟色鉛筆、Moser 水晶與超市 BILLA 伴手禮，順路吃 Krusta Artisan Bakery 精緻煙囪捲。',
+            multiMaps: [
+              { label: 'OC Quadrio 百貨（地圖）', url: 'https://www.google.com/maps/search/?api=1&query=Quadrio+Praha' },
+              { label: 'Krusta Artisan Bakery（地圖）', url: 'https://www.google.com/maps/search/?api=1&query=Krusta+Artisan+Bakery+Praha' }
+            ]
           },
           {
             time: '15:30 – 17:00',
@@ -1014,9 +1043,9 @@
             tag: '日式拉麵',
             title: '晚餐：Takumi Quadrio 日式拉麵',
             desc: '熱騰騰濃郁日式拉麵（無需訂位）。',
-            boardingLabel: '高堡區回程上車處 Albertov（地圖）',
-            boardingQuery: 'Albertov Praha',
-            map: 'https://maps.app.goo.gl/zkYCfGruu2gmoifK7?g_st=ic'
+            boardingLabel: '高堡區上車處 Lazarská（地圖）',
+            boardingUrl: 'https://maps.app.goo.gl/VxM7UW6T1Niie4u38',
+            map: 'https://maps.app.goo.gl/4TeBHtDXRyAhS2zQ6'
           }
         ]
       },
@@ -1032,9 +1061,9 @@
         ],
         transit: '今日用 PID App 買 24h 票（120 CZK）。跨年夜 18:00 後市中心部分電車改道，建議多利用地鐵（延長營運）。',
         boardings: [
-          { label: '早餐後往羅浮咖啡館上車處 (Podolská vodárna)', query: 'Podolská vodárna Praha' },
+          { label: '早餐後往羅浮咖啡館上車處 (Podolská vodárna)', url: 'https://maps.app.goo.gl/zDCpEjb7MKdBxn95A' },
           { label: '下午回民宿休息上車處 (Národní třída)', query: 'Národní třída Praha' },
-          { label: '傍晚往跨年晚餐上車處 (Podolská vodárna)', query: 'Podolská vodárna Praha' },
+          { label: '傍晚往跨年晚餐上車處 (Kublov)', url: 'https://maps.app.goo.gl/5tDrycKhYUiUBLqB9' },
           { label: '跨夜回民宿地鐵/叫車處 (Malostranská)', query: 'Malostranská Praha' }
         ],
         events: [
@@ -1048,18 +1077,18 @@
           {
             time: '11:00 – 14:30',
             tag: '百年咖啡館',
-            title: '午餐：Café Louvre 羅浮咖啡館 & 最後補貨',
-            desc: '愛因斯坦昔日愛店，餐後老城區最後採買。',
+            title: '午餐：Café Louvre 羅浮咖啡館 ＆ 最後補貨',
+            desc: '愛因斯坦昔日愛店，餐後老城區＆BILLA 超市最後補齊伴手禮。',
             boardingLabel: '早餐後往羅浮咖啡館電車上車處（地圖）',
-            boardingQuery: 'Podolská vodárna Praha',
+            boardingUrl: 'https://maps.app.goo.gl/zDCpEjb7MKdBxn95A',
             map: 'https://maps.app.goo.gl/GGkfvwK2SCCipqrJA'
           },
           {
             time: '16:30 – 18:00',
             tag: '整理行李',
-            title: '回住宿放戰利品 & 打包行李',
+            title: '回住宿放戰利品 ＆ 打包行李',
             desc: '先把大行李整理好（明早 06:30 出發趕 10:30 飛機），換上最保暖衣物出門。',
-            boardingLabel: '下午回民宿電車上車處 Národní třída（地圖）',
+            boardingLabel: '下午回民宿電車上車處（地圖）',
             boardingQuery: 'Národní třída Praha',
             map: 'https://www.google.com/maps/search/?api=1&query=Podolsk%C3%A1+86+147+00+Praha+4'
           },
@@ -1069,7 +1098,7 @@
             title: '跨年晚餐：Lokál U Bílé kuželky（已訂位）',
             desc: '小城區超人氣捷克酒館，大口喝現拉皮爾森生啤，飯後查理大橋散步提前回民宿避開人潮。',
             boardingLabel: '傍晚往小城區晚餐上車處（地圖）',
-            boardingQuery: 'Podolská vodárna Praha',
+            boardingUrl: 'https://maps.app.goo.gl/5tDrycKhYUiUBLqB9',
             map: 'https://maps.app.goo.gl/KAKrwZC9A5wrmtb77'
           }
         ]
@@ -1092,7 +1121,7 @@
           {
             time: '07:05 – 09:30',
             tag: '海關退稅',
-            title: '布拉格機場 T1 海關退稅 & 登機報到',
+            title: '布拉格機場 T1 海關退稅 ＆ 登機報到',
             desc: '退稅物品請放手提行李或托運前先至海關蓋章，免稅店花光剩餘克朗與歐元零錢。',
             boardingLabel: '06:30 公寓門口送機上車處（地圖）',
             boardingQuery: 'Podolská 86 147 00 Praha 4',
@@ -1109,7 +1138,6 @@
       }
     ];
 
-    // ==================== 5 大景點深度導覽資料 ====================
     const GUIDES = [
       {
         city: 'VIENNA · 維也納',
@@ -1153,12 +1181,36 @@
       }
     ];
 
-    // ==================== 行前準備 CheckList 資料 ====================
     const DEFAULT_CHECKLIST = [
-      { cat: '事先申請與證件', items: ['申根旅平險＋不便險（印出英文保單）', '護照正本（效期須 6 個月以上）', '護照影本 2 份 & 2 吋大頭照（分開放備用）', '機票、住宿、火車/巴士與餐廳訂位確認單'] },
+      { cat: '事先申請與證件', items: ['申根旅平險＋旅遊不便險（印出英文保單）', '護照正本（效期須 6 個月以上）', '護照影本 2 份 ＆ 2 吋大頭照（分開放備用）', '機票、住宿、火車/巴士與餐廳訂位確認單'] },
       { cat: '隨身常備藥品', items: ['過敏藥', '腸胃藥', '止痛藥', '血壓藥', '感冒藥、暈車藥、OK繃與個人處方藥'] },
       { cat: '財務與 3C 配件', items: ['海外高回饋信用卡（開通海外刷卡與預借現金密碼）', '歐元現金（建議 €350，含 €85–100 換克朗專用）', '行動電源（務必隨身手提上機）', '歐規雙圓孔萬國充電頭', '手機與行動電源充電線'] },
-      { cat: '衣物與生活日用品', items: ['摺疊雨傘', '保溫水壺（冬季裝熱飲必備）', '行李收納袋 & 真空壓縮袋', '室內拖鞋 & 拖鞋/涼鞋', '盥洗用品（牙刷、牙膏、旅行組）', '長途飛行頸枕', '耳溫槍', '保暖發熱衣、羽絨大衣、圍巾手套與防滑靴'] }
+      { cat: '衣物與生活日用品', items: ['摺疊雨傘', '保溫水壺（冬季裝熱飲必備）', '行李收納袋 ＆ 真空壓縮袋', '室內拖鞋 ＆ 拖鞋/涼鞋', '盥洗用品（牙刷、牙膏、旅行組）', '長途飛行頸枕', '耳溫槍', '保暖發熱衣、羽絨大衣、圍巾手套與防滑靴'] }
+    ];
+
+    
+    const SHOP_MUST_BUY = [
+      {
+        cat: '🇦🇹 奧地利必逛商店 ＆ 經典伴手禮（維也納／薩爾斯堡）',
+        items: [
+          { name: 'Swarovski 施華洛世奇（維也納旗艦店）', note: 'Kärntner Str. 24 旗艦店款式最齊，滿 €75.01 記得開退稅單' },
+          { name: 'Julius Meinl 小紅帽咖啡（Graben 旗艦店／BILLA）', note: '維也納百年皇室咖啡豆、濾掛包與小紅帽杯組' },
+          { name: 'dm / BIPA 奧地利藥妝必掃', note: 'Balea 玻尿酸安瓶、發泡錠、德國百靈油、洋甘菊護手霜' },
+          { name: 'Manner 威化餅（史蒂芬廣場粉紅旗艦店／BILLA）', note: '經典榛果威化餅、莫札特限定款與周邊鐵盒' },
+          { name: '維也納 BILLA PLUS 早餐＆零食採買', note: '12/21、12/23 晚間採買優格、牛奶、麵包、水果與氣泡水' },
+          { name: 'Fürst 皇家莫札特巧克力球（薩爾斯堡）', note: '銀藍色包裝手工原創版，舊城區創始店限定' }
+        ]
+      },
+      {
+        cat: '🇨🇿 捷克必逛商店 ＆ 集中伴手禮（布拉格／CK 小鎮）',
+        items: [
+          { name: 'Botanicus 菠丹妮（提恩教堂後方總店）', note: '死海泥手工皂、玫瑰眼霜、精油（滿 2,001 CZK 辦退稅，價差極大）' },
+          { name: 'Manufaktura 蔓菲蘿（老城區／Quadrio）', note: '啤酒花洗髮精、死海鹽護手霜、葡萄酒系列保養品' },
+          { name: 'Koh-i-Noor 刺蝟色鉛筆（布拉格／CK 小鎮）', note: '經典木製刺蝟筆座、七彩魔術鉛筆，送禮自用超可愛' },
+          { name: 'Moser 摩瑟水晶 ／ 波希米亞水晶', note: '捷克國寶級無鉛手工水晶杯與精緻飾品' },
+          { name: '捷克 BILLA 超市集中採買伴手禮', note: '12/27 晚間＆12/30 刷卡掃貨：溫泉餅（Kolonáda）、學生巧克力、小鼴鼠周邊、花果茶' }
+        ]
+      }
     ];
 
     // ==================== STATE ====================
@@ -1166,7 +1218,7 @@
     let calcBuffer = '';
     let pendingPhotoBase64 = '';
 
-    // ==================== 分頁切換與共用工具 ====================
+    // ==================== NAVIGATION ====================
     function switchTab(tabId) {
       document.querySelectorAll('.tab-panel').forEach(el => el.classList.remove('active'));
       document.getElementById('tab-' + tabId).classList.add('active');
@@ -1188,19 +1240,11 @@
     }
 
     function copyText(text, msg) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).catch(() => {});
-      }
-      const inp = document.createElement('input');
-      inp.value = text;
-      document.body.appendChild(inp);
-      inp.select();
-      try { document.execCommand('copy'); } catch (e) {}
-      document.body.removeChild(inp);
+      navigator.clipboard?.writeText(text);
       showToast(msg || '已複製：' + text);
     }
 
-    // ==================== PLAN 渲染邏輯 ====================
+    // ==================== PLAN RENDER ====================
     function toggleHotels() {
       const list = document.getElementById('hotel-list');
       const chev = document.getElementById('hotel-chevron');
@@ -1257,7 +1301,7 @@
       const esc = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
       const urlRegex = /(https?:\/\/[^\s]+)/g;
       return esc.replace(urlRegex, url => `
-        <a href="${url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 bg-caramel text-white text-[11px] font-semibold px-2.5 py-1 rounded-full my-0.5 shadow-sm">
+        <a href="${url}" target="_blank" class="inline-flex items-center gap-1 bg-caramel text-white text-[11px] font-semibold px-2.5 py-1 rounded-full my-0.5 shadow-sm">
           <i class="fa-solid fa-link"></i> 開啟連結
         </a>
       `);
@@ -1274,18 +1318,21 @@
         </div>
       `).join('');
 
-      const boardingsHtml = d.boardings.map(b => `
-        <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.query)}" target="_blank"
+      const boardingsHtml = d.boardings.map(b => {
+        const href = b.url ? b.url : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.query)}`;
+        return `
+        <a href="${href}" target="_blank"
            class="bg-ivory border border-sand hover:border-caramel rounded-xl px-2.5 py-1.5 text-[11px] font-semibold text-espresso flex items-center justify-between gap-1.5 shadow-sm active:scale-98 transition">
           <span class="truncate"><i class="fa-solid fa-bus text-caramel mr-1"></i>${b.label}</span>
           <span class="shrink-0 text-caramel text-[10px] font-bold">開啟 Google Maps <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
         </a>
-      `).join('');
+      `;
+      }).join('');
 
       const eventsHtml = d.events.map(ev => `
         <div class="relative pl-5 pb-4 border-l-2 border-sand last:border-l-0 last:pb-0">
           <span class="absolute -left-[7px] top-1 w-3 h-3 rounded-full bg-caramel ring-4 ring-cream"></span>
-          <div class="bg-ivory border border-sand rounded-2xl p-3.5 shadow-sm space-y-2">
+          <div class="bg-ivory border border-sand rounded-2xl p-3 shadow-sm space-y-2">
             <div class="flex items-center justify-between gap-2">
               <span class="text-[11px] font-bold text-caramel bg-latte px-2.5 py-0.5 rounded-full inline-flex items-center gap-1">
                 <i class="fa-regular fa-clock text-[10px]"></i> ${ev.time}
@@ -1296,11 +1343,17 @@
             <p class="text-xs text-mocha leading-relaxed">${ev.desc}</p>
             <div class="pt-0.5 flex flex-col items-start gap-1.5">
               ${ev.boardingLabel ? `
-                <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ev.boardingQuery)}" target="_blank"
+                <a href="${ev.boardingUrl ? ev.boardingUrl : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ev.boardingQuery)}`}" target="_blank"
                    class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-espresso bg-latte border border-sand hover:border-caramel px-3 py-1.5 rounded-full transition">
                   <i class="fa-solid fa-route text-caramel"></i> ${ev.boardingLabel}
                 </a>
               ` : ''}
+              ${ev.multiMaps ? ev.multiMaps.map(m => `
+                <a href="${m.url}" target="_blank"
+                   class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-espresso bg-cream border border-sand hover:border-caramel px-3 py-1.5 rounded-full transition">
+                  <i class="fa-solid fa-location-dot text-roseclay"></i> ${m.label}
+                </a>
+              `).join('') : ''}
               ${ev.map ? `
                 <a href="${ev.map}" target="_blank"
                    class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-espresso bg-cream border border-sand hover:border-caramel px-3 py-1.5 rounded-full transition">
@@ -1341,7 +1394,7 @@
 
         <div class="pt-1 pl-1">${eventsHtml}</div>
 
-        <!-- 每日行程專屬備忘錄 -->
+        <!-- Day Memo Box -->
         <div class="bg-ivory border border-sand rounded-3xl p-4 shadow-soft space-y-2.5">
           <div class="text-xs font-bold text-espresso flex items-center gap-1.5">
             <i class="fa-solid fa-note-sticky text-roseclay"></i> ${d.shortDate} 行程專屬備忘錄
@@ -1375,7 +1428,7 @@
       renderDayDetail();
     }
 
-    // ==================== GUIDE 渲染邏輯 ====================
+    // ==================== GUIDE RENDER ====================
     function renderGuides() {
       const container = document.getElementById('guide-cards');
       container.innerHTML = GUIDES.map(g => `
@@ -1400,7 +1453,7 @@
       `).join('');
     }
 
-    // ==================== WALLET：即時匯率抓取 + 計算機 + 壓縮圖片記帳 ====================
+    // ==================== WALLET & CALCULATOR ====================
     function getRate() {
       return parseFloat(localStorage.getItem('honeymoon_eur_rate') || '35.7');
     }
@@ -1589,7 +1642,7 @@
       container.innerHTML = list.map(item => `
         <div class="bg-ivory border border-sand rounded-2xl p-3 shadow-sm flex items-center gap-3">
           ${item.photo
-            ? `<img src="${item.photo}" alt="收據縮圖" class="w-14 h-14 rounded-xl object-cover border border-sand shrink-0" />`
+            ? `<img src="${item.photo}" class="w-14 h-14 rounded-xl object-cover border border-sand shrink-0" />`
             : `<div class="w-12 h-12 rounded-xl bg-latte flex items-center justify-center text-base shrink-0">${item.cat.split(' ')[0]}</div>`
           }
           <div class="flex-1 min-w-0">
@@ -1608,7 +1661,7 @@
       `).join('');
     }
 
-    // ==================== LISTS 與 CHECKLIST ====================
+    // ==================== LISTS & CHECKLIST ====================
     function renderChecklist() {
       const checkedMap = JSON.parse(localStorage.getItem('honeymoon_checklist_v1') || '{}');
       let total = 0;
@@ -1688,7 +1741,91 @@
       renderGlobalMemos();
     }
 
-    // ==================== 初始化啟動 ====================
+
+    // ==================== SHOPPING LIST & WISHLIST ====================
+    function renderShopChecklist() {
+      const checkedMap = JSON.parse(localStorage.getItem('honeymoon_shop_check_v1') || '{}');
+      let total = 0;
+      let done = 0;
+
+      const html = SHOP_MUST_BUY.map((group, gIdx) => {
+        const itemsHtml = group.items.map((item, iIdx) => {
+          const key = `s_${gIdx}_${iIdx}`;
+          const isChecked = !!checkedMap[key];
+          total++;
+          if (isChecked) done++;
+          return `
+            <label onclick="toggleShopCheck('${key}')" class="flex items-start gap-3 p-2.5 rounded-2xl border cursor-pointer transition ${
+              isChecked ? 'bg-sage/10 border-sage/30 text-mocha' : 'bg-cream border-sand/80 text-espresso'
+            }">
+              <span class="mt-0.5 w-5 h-5 rounded-lg flex items-center justify-center border shrink-0 ${
+                isChecked ? 'bg-sage border-sage text-white' : 'bg-white border-sand'
+              }">
+                ${isChecked ? '<i class="fa-solid fa-check text-[10px]"></i>' : ''}
+              </span>
+              <div class="flex-1 min-w-0">
+                <div class="text-xs font-bold ${isChecked ? 'line-through text-mocha' : 'text-espresso'}">${item.name}</div>
+                <div class="text-[11px] text-mocha leading-relaxed mt-0.5">${item.note}</div>
+              </div>
+            </label>
+          `;
+        }).join('');
+
+        return `
+          <div class="space-y-2">
+            <h4 class="text-xs font-bold text-caramel tracking-wide">${group.cat}</h4>
+            <div class="space-y-1.5">${itemsHtml}</div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('shop-checklist-container').innerHTML = html;
+      document.getElementById('shop-progress').textContent = `${done} / ${total}`;
+      document.getElementById('shop-bar').style.width = total ? `${Math.round((done / total) * 100)}%` : '0%';
+    }
+
+    function toggleShopCheck(key) {
+      const checkedMap = JSON.parse(localStorage.getItem('honeymoon_shop_check_v1') || '{}');
+      checkedMap[key] = !checkedMap[key];
+      localStorage.setItem('honeymoon_shop_check_v1', JSON.stringify(checkedMap));
+      renderShopChecklist();
+    }
+
+    function renderWishItems() {
+      const list = JSON.parse(localStorage.getItem('honeymoon_wish_items_v1') || '[]');
+      const container = document.getElementById('wish-item-list');
+      if (!list.length) {
+        container.innerHTML = `<p class="text-[11px] text-mocha italic">尚無自訂想買清單，隨時輸入想買的商品、美食或貼上網址！</p>`;
+        return;
+      }
+      container.innerHTML = list.map((item, idx) => `
+        <div class="bg-cream border border-sand rounded-2xl p-3 flex items-start justify-between gap-2 text-xs">
+          <div class="leading-relaxed break-all text-espresso">${linkifyText(item)}</div>
+          <button onclick="deleteWishItem(${idx})" class="text-mocha hover:text-roseclay shrink-0 px-1"><i class="fa-solid fa-trash-can"></i></button>
+        </div>
+      `).join('');
+    }
+
+    function addWishItem() {
+      const input = document.getElementById('wish-item-input');
+      const val = input.value.trim();
+      if (!val) return;
+      const list = JSON.parse(localStorage.getItem('honeymoon_wish_items_v1') || '[]');
+      list.unshift(val);
+      localStorage.setItem('honeymoon_wish_items_v1', JSON.stringify(list));
+      input.value = '';
+      renderWishItems();
+      showToast('已新增至想購買清單');
+    }
+
+    function deleteWishItem(idx) {
+      const list = JSON.parse(localStorage.getItem('honeymoon_wish_items_v1') || '[]');
+      list.splice(idx, 1);
+      localStorage.setItem('honeymoon_wish_items_v1', JSON.stringify(list));
+      renderWishItems();
+    }
+
+        // ==================== INIT ====================
     document.addEventListener('DOMContentLoaded', () => {
       document.getElementById('eur-rate').value = getRate();
       renderHotels();
@@ -1698,6 +1835,8 @@
       renderExpenses();
       renderChecklist();
       renderGlobalMemos();
+      renderShopChecklist();
+      renderWishItems();
       fetchLiveEurRate(false);
     });
   </script>
