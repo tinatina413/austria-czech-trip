@@ -209,6 +209,7 @@
             <div class="flex items-center justify-end gap-1 mt-1">
               <span class="text-[11px] text-caramel">1 CZK = NT$</span>
               <input id="czk-rate" type="number" step="0.001" value="1.45" onchange="updateRate('CZK')" class="w-[4.7rem] bg-white/15 text-white text-right text-sm font-bold rounded px-1.5 py-0.5 focus:outline-none" />
+              <button onclick="fetchLiveRates(true)" title="重新抓取最新匯率" class="text-caramel hover:text-white text-xs pl-0.5 active:scale-90"><i class="fa-solid fa-rotate"></i></button>
             </div>
             <div id="rate-status" class="text-[9px] text-sand/75 mt-0.5">讀取匯率中...</div>
           </div>
@@ -722,7 +723,8 @@
         title: '西鐵高速列車 ＆ 平安夜莫札特古城巡禮',
         alerts: [
           '🚆 08:38 WESTbahn 906（車廂15下層 514C/514D）',
-          '🍽️ 17:00 已訂位 Il Sole Salzburg 平安夜晚餐'
+          '🍽️ 17:00 已訂位 Il Sole Salzburg 平安夜晚餐',
+          '🎄 米拉貝爾＆大教堂廣場聖誕市集 12/24 只開到 15:00，先逛市集吃小點'
         ],
         transit: '【維也納】06:50 搭 U3（往 Simmering）至西站。【薩爾斯堡】11:08 抵達即啟用電子旅客交通卡！直接於站內轉乘 S3 區間車（往 Freilassing，坐 3 站至 Salzburg Taxham Europark）先衝超市，採買後再前往飯店寄放行李。',
         boardings: [
@@ -737,7 +739,7 @@
             time: '08:38 – 11:08',
             tag: '西鐵火車',
             title: 'WESTbahn 906 前往薩爾斯堡',
-            desc: 'Trainline PNR：4VN4JQ｜車程 2.5 小時直達。',
+            desc: '車程 2.5 小時直達。',
             boardingLabel: '08:38 維也納西站上車處（地圖）',
             boardingUrl: 'https://maps.app.goo.gl/YfuJbmrfR9YY3uaM6',
             map: 'https://www.google.com/maps/search/?api=1&query=Salzburg+Hauptbahnhof'
@@ -754,11 +756,15 @@
           {
             time: '13:00 – 16:30',
             tag: '放行李＆古城',
-            title: '飯店寄放行李 ➔ 米拉貝爾花園 ➔ 糧食胡同',
-            desc: '先至 Four Points Flex 寄放行李與戰利品，再進舊城逛莫札特出生地、皇家莫札特巧克力球與聖誕市集。',
+            title: '飯店寄放行李 ➔ 米拉貝爾聖誕市集吃小點 ➔ 糧食胡同',
+            desc: '先至 Four Points Flex 寄放行李與戰利品，搭 Obus 4 號往 Mirabellplatz。米拉貝爾廣場聖誕市集 12/24 只開到 15:00（大教堂廣場市集也是 15:00 收），先在市集吃烤香腸、Raclette 起司麵包或熱紅酒當午餐小點，再逛米拉貝爾花園，過 Makartsteg 橋進糧食胡同、莫札特出生地。還想坐下吃甜點的話，河邊 Café Sacher 12/24 開到 16:00（薩赫蛋糕＋咖啡），Café Tomaselli 只到 14:00 來不及。17:00 Il Sole 晚餐已訂位，下午小點別吃太飽。',
             boardingLabel: '飯店旁 Obus 4 號往舊城上車處（地圖）',
             boardingQuery: 'Salzburg Lieferinger Spitz',
-            map: 'https://www.google.com/maps/search/?api=1&query=Getreidegasse+Salzburg'
+            multiMaps: [
+              { label: '米拉貝爾廣場聖誕市集（地圖）', url: 'https://www.google.com/maps/search/?api=1&query=Weihnachtsmarkt+Mirabellplatz+Salzburg' },
+              { label: 'Café Sacher（地圖）', url: 'https://www.google.com/maps/search/?api=1&query=Cafe+Sacher+Salzburg' },
+              { label: '糧食胡同 Getreidegasse（地圖）', url: 'https://www.google.com/maps/search/?api=1&query=Getreidegasse+Salzburg' }
+            ]
           },
           {
             time: '17:00 – 19:00',
@@ -833,7 +839,7 @@
           { label: '10:45 飯店旁 Obus 4 號上車處', url: 'https://maps.app.goo.gl/CtNtfQ9UWgrDC4Y5A' },
           { label: '12:07 ÖBB 火車上車處 (Salzburg Hbf)', url: 'https://maps.app.goo.gl/sM1Snx4EtGyWnsy77' },
           { label: '14:30 FlixBus 上車處 (Linz Wissensturm)', query: 'Linz Wissensturm Busterminal' },
-          { label: '15:55 CK 小鎮下車處 (381 01 Český Krumlov 1)', query: '381 01 Český Krumlov 1' }
+          { label: '15:55 CK 小鎮下車處', url: 'https://maps.app.goo.gl/d7iYSckTdZPWcvSR8?g_st=ic' }
         ],
         events: [
           {
@@ -1002,10 +1008,13 @@
             time: '18:30 – 20:00',
             tag: '南義料理',
             title: '晚餐：Ristorante Gastronomia i Trulli',
-            desc: '回到 Podolí 住宿附近享用高評價南義手工義大利麵。',
+            desc: '回到 Podolí 住宿附近享用高評價南義手工義大利麵。備案：Izumi（日式料理），當天看感覺二選一，想吃清爽一點就換 Izumi。',
             boardingLabel: '小城區回程電車上車處（地圖）',
             boardingQuery: 'Malostranské náměstí Praha',
-            map: 'https://maps.app.goo.gl/zd5VeSNGApn6YEKK6?g_st=ic'
+            map: 'https://maps.app.goo.gl/zd5VeSNGApn6YEKK6?g_st=ic',
+            multiMaps: [
+              { label: '備案 Izumi（開啟 Google Maps）', url: 'https://maps.app.goo.gl/2ypMQW38BGrSwWUa6?g_st=ic' }
+            ]
           }
         ]
       },
