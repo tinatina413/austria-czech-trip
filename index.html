@@ -94,10 +94,6 @@
             </span>
             <h2 class="font-serif font-bold text-base text-espresso">中華航空航班資訊</h2>
           </div>
-          <button onclick="copyText('F4R9OI', '已複製華航訂位代號 F4R9OI')" class="bg-caramel text-white text-xs font-semibold px-3 py-1.5 rounded-full shadow-pill active:scale-95 transition flex items-center gap-1.5">
-            <span>代號 F4R9OI</span>
-            <i class="fa-regular fa-copy"></i>
-          </button>
         </div>
 
         <div class="space-y-2.5">
@@ -164,7 +160,7 @@
             </span>
             <div>
               <div class="font-serif font-bold text-sm text-espresso">四城浪漫住宿總覽（點擊展開）</div>
-              <div class="text-[11px] text-mocha">含確認碼、PIN 碼與一鍵導航</div>
+              <div class="text-[11px] text-mocha">住宿資訊與一鍵導航（確認碼請查訂房信件）</div>
             </div>
           </div>
           <i id="hotel-chevron" class="fa-solid fa-chevron-down text-mocha text-xs transition-transform duration-200"></i>
@@ -199,15 +195,20 @@
             <p class="text-[10px] tracking-widest text-sand/80 uppercase">TOTAL HONEYMOON SPEND</p>
             <div class="flex items-baseline gap-2 mt-0.5">
               <span id="total-eur" class="font-serif text-2xl font-bold text-white">€ 0.00</span>
+              <span id="total-czk" class="font-serif text-lg font-bold text-sand">Kč 0</span>
               <span id="total-twd" class="text-xs text-caramel font-medium">≈ NT$ 0</span>
             </div>
           </div>
           <div class="bg-white/10 rounded-2xl px-3 py-1.5 text-right">
-            <label class="block text-[10px] text-sand/80">1 EUR 兌台幣匯率</label>
+            <label class="block text-[10px] text-sand/80">兌台幣匯率（即時更新）</label>
             <div class="flex items-center justify-end gap-1 mt-0.5">
-              <span class="text-xs text-caramel">NT$</span>
-              <input id="eur-rate" type="number" step="0.01" value="35.7" onchange="updateRate()" class="w-16 bg-white/15 text-white text-right text-sm font-bold rounded px-1.5 py-0.5 focus:outline-none" />
-              <button onclick="fetchLiveEurRate(true)" title="重新抓取最新匯率" class="text-caramel hover:text-white text-xs pl-0.5 active:scale-90"><i class="fa-solid fa-rotate"></i></button>
+              <span class="text-[11px] text-caramel">1 EUR = NT$</span>
+              <input id="eur-rate" type="number" step="0.01" value="35.7" onchange="updateRate('EUR')" class="w-16 bg-white/15 text-white text-right text-sm font-bold rounded px-1.5 py-0.5 focus:outline-none" />
+              <button onclick="fetchLiveRates(true)" title="重新抓取最新匯率" class="text-caramel hover:text-white text-xs pl-0.5 active:scale-90"><i class="fa-solid fa-rotate"></i></button>
+            </div>
+            <div class="flex items-center justify-end gap-1 mt-1">
+              <span class="text-[11px] text-caramel">1 CZK = NT$</span>
+              <input id="czk-rate" type="number" step="0.001" value="1.45" onchange="updateRate('CZK')" class="w-[4.7rem] bg-white/15 text-white text-right text-sm font-bold rounded px-1.5 py-0.5 focus:outline-none" />
             </div>
             <div id="rate-status" class="text-[9px] text-sand/75 mt-0.5">讀取匯率中...</div>
           </div>
@@ -217,7 +218,10 @@
         <div class="bg-black/30 rounded-2xl p-3 mb-3 border border-white/10">
           <div id="calc-expr" class="text-right text-xs text-sand/70 h-4 overflow-hidden">0</div>
           <div class="flex items-baseline justify-between mt-1">
-            <span class="text-xs text-caramel font-semibold">EUR €</span>
+            <span class="flex gap-1">
+              <button id="calc-cur-eur" onclick="setCalcCurrency('EUR')" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-caramel text-white">EUR €</button>
+              <button id="calc-cur-czk" onclick="setCalcCurrency('CZK')" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-white/15 text-sand">CZK Kč</button>
+            </span>
             <span id="calc-display" class="text-2xl font-bold tracking-wider">0</span>
           </div>
           <div class="flex items-center justify-between border-t border-white/10 mt-2 pt-1.5 text-xs">
@@ -280,8 +284,14 @@
 
         <div class="grid grid-cols-2 gap-2 items-end">
           <div>
-            <label class="text-[11px] text-mocha block mb-1">歐元金額 (€)</label>
-            <input id="exp-amount" type="number" step="0.01" placeholder="0.00" class="w-full bg-cream border border-sand rounded-xl px-3 py-2 text-sm font-semibold focus:outline-none focus:border-caramel" />
+            <label class="text-[11px] text-mocha block mb-1">金額</label>
+            <div class="flex gap-1.5">
+              <select id="exp-currency" class="bg-cream border border-sand rounded-xl px-2 py-2 text-sm font-semibold focus:outline-none focus:border-caramel">
+                <option value="EUR">€ EUR</option>
+                <option value="CZK">Kč CZK</option>
+              </select>
+              <input id="exp-amount" type="number" step="0.01" placeholder="0.00" class="w-full min-w-0 bg-cream border border-sand rounded-xl px-3 py-2 text-sm font-semibold focus:outline-none focus:border-caramel" />
+            </div>
           </div>
           <div>
             <label class="w-full cursor-pointer bg-latte hover:bg-sand/70 text-espresso border border-sand rounded-xl px-3 py-2 text-xs font-semibold flex items-center justify-center gap-1.5 transition">
@@ -498,7 +508,6 @@
         city: '維也納（12/21–12/24｜3晚）',
         name: 'OLIVER comfy I Apartments',
         addr: 'Gurkgasse 59, 1140 Wien',
-        code: '6103935375 (PIN: 9115)',
         note: '15:00 入住，已確認可提前寄放行李',
         map: 'https://www.google.com/maps/search/?api=1&query=Gurkgasse+59+1140+Wien'
       },
@@ -506,7 +515,6 @@
         city: '薩爾斯堡（12/24–12/26｜2晚）',
         name: 'Four Points Flex by Sheraton Salzburg Messe',
         addr: 'Münchner Bundesstraße 114a, 5020 Salzburg',
-        code: 'Agoda 1710758743',
         note: '已加訂 12/26 雙人早餐（€15/人），入住付城市稅',
         map: 'https://www.google.com/maps/search/?api=1&query=Four+Points+Flex+by+Sheraton+Salzburg+Messe'
       },
@@ -514,7 +522,6 @@
         city: 'CK 小鎮（12/26–12/27｜1晚）',
         name: 'Vila Vyšehrad',
         addr: 'třída Míru 49, 381 01 Český Krumlov',
-        code: '6187261410 (PIN: 8581)',
         note: '14:00–18:00 入住（16:05 抵達剛好入住），含早餐',
         map: 'https://www.google.com/maps/search/?api=1&query=Vila+Vy%C5%A1ehrad+%C4%8Cesk%C3%BD+Krumlov'
       },
@@ -522,7 +529,6 @@
         city: '布拉格（12/27–01/01｜5晚）',
         name: 'Flat for two near the river (Podolí)',
         addr: 'Podolská 86, 147 00 Praha 4',
-        code: 'Airbnb HM5YCYJEQ9',
         note: '15:00 後入住，11:00 前退房，近 17 號電車與高堡',
         map: 'https://www.google.com/maps/search/?api=1&query=Podolsk%C3%A1+86+147+00+Praha+4'
       }
@@ -536,7 +542,7 @@
         city: '台北 ➔ 維也納',
         title: '啟程飛往音樂之都・美泉宮皇家聖誕市集',
         alerts: [
-          '✈️ CI 063 23:35 起飛 ➔ 06:50 抵維也納（代號 F4R9OI）',
+          '✈️ CI 063 23:35 起飛 ➔ 06:50 抵維也納',
           '🎫 WienMobil 啟用 7 日純交通數位票（€25.20）'
         ],
         transit: '【機場進市區】VIE 搭 VAB 1 巴士直達維也納西站 ➔ 轉 U3（往 Ottakring）坐 3 站至 Hütteldorfer Straße 站。【住宿➔美泉宮】Hütteldorfer Straße 搭 U3（往 Simmering）坐 1 站至 Johnstraße 轉 10A 公車。',
@@ -551,7 +557,7 @@
             time: '06:50 – 09:30',
             tag: '抵達寄物',
             title: '抵達維也納機場 ➔ 公寓寄放行李',
-            desc: '確認碼 6103935375 (PIN 9115)，先寄放行李並稍作梳洗。',
+            desc: '先寄放行李並稍作梳洗。',
             boardingLabel: '維也納機場 VAB 1 上車處（地圖）',
             boardingQuery: 'Vienna Airport Bus Station VIE',
             map: 'https://www.google.com/maps/search/?api=1&query=Gurkgasse+59+1140+Wien'
@@ -749,7 +755,7 @@
             time: '13:00 – 16:30',
             tag: '放行李＆古城',
             title: '飯店寄放行李 ➔ 米拉貝爾花園 ➔ 糧食胡同',
-            desc: 'Agoda 1710758743｜先至 Four Points Flex 寄放行李與戰利品，再進舊城逛莫札特出生地、皇家莫札特巧克力球與聖誕市集。',
+            desc: '先至 Four Points Flex 寄放行李與戰利品，再進舊城逛莫札特出生地、皇家莫札特巧克力球與聖誕市集。',
             boardingLabel: '飯店旁 Obus 4 號往舊城上車處（地圖）',
             boardingQuery: 'Salzburg Lieferinger Spitz',
             map: 'https://www.google.com/maps/search/?api=1&query=Getreidegasse+Salzburg'
@@ -771,9 +777,10 @@
         title: '世界最美湖畔仙境 ＆ 百年啤酒餐廳聖誕大餐',
         alerts: [
           '🚌 07:45 飯店搭 4 號電車 ➔ 08:30 轉 150X 公車',
-          '🍽️ 18:30 已訂位 Braurestaurant IMLAUER'
+          '🍽️ 18:30 已訂位 Braurestaurant IMLAUER',
+          '⛴️ 回程 15:15 渡輪 ➔ 15:32 REX 70 ➔ 16:07 Bus 150X，17:17 抵薩爾斯堡'
         ],
-        transit: '【去程】07:45 Lieferinger Spitz 搭 Obus 4 號（往 Mayrwies/Zentrum）至 Salzburg Hbf ➔ 08:30 轉 150X 公車至 Bad Ischl（交通卡全免費）➔ 10:04 REX 70 火車＋渡輪（渡輪來回 €8/人僅收現金）。',
+        transit: '【去程】07:45 Lieferinger Spitz 搭 Obus 4 號（往 Mayrwies/Zentrum）至 Salzburg Hbf ➔ 08:30 轉 150X 公車至 Bad Ischl（交通卡全免費）➔ 10:04 REX 70 火車＋渡輪（渡輪來回 €8/人僅收現金）。【回程】15:15 Hallstatt Markt 渡輪 ➔ 15:32 REX 70（往 Attnang-Puchheim）至 Bad Ischl（15:52 抵）➔ 步行約 2 分鐘至巴士站 E 月台，16:07 搭 Bus 150X ➔ 17:17 抵 Salzburg Hbf（Südtiroler Platz，F 月台）。15:15 渡輪不能錯過，下一組 18:17 才到，趕不上晚餐。',
         boardings: [
           { label: '07:45 飯店旁 Obus 4 號上車處', query: 'Salzburg Lieferinger Spitz' },
           { label: '08:30 150X 公車上車處 (Salzburg Hbf)', url: 'https://maps.app.goo.gl/SAowA1caZQXUHSwq6' },
@@ -792,12 +799,21 @@
             map: 'https://www.google.com/maps/search/?api=1&query=Hallstatt+Viewpoint'
           },
           {
+            time: '15:15 – 17:17',
+            tag: '回程交通',
+            title: '渡輪 ➔ REX 70 ➔ Bus 150X 回薩爾斯堡',
+            desc: '15:15 Hallstatt Markt 搭渡輪至 Hallstatt Bahnhof，15:32 搭 REX 70（1 號月台，往 Attnang-Puchheim），15:52 抵 Bad Ischl；步行約 2 分鐘至巴士站 E 月台，16:07 搭 Bus 150X（往 Salzburg via Strobl ~ St. Gilgen ~ Fuschl），17:17 抵 Salzburg Hbf（Südtiroler Platz，F 月台）。抓 15:00 前往渡輪碼頭，錯過這班下一組 18:17 才到，趕不上 18:30 晚餐。',
+            boardingLabel: '15:15 回程渡輪碼頭 Hallstatt Markt（地圖）',
+            boardingQuery: 'Hallstatt Markt Schiffstation',
+            map: 'https://www.google.com/maps/search/?api=1&query=Salzburg+Hauptbahnhof'
+          },
+          {
             time: '18:30 – 20:30',
             tag: '已訂位',
             title: '聖誕晚餐：Braurestaurant IMLAUER（已訂位）',
             desc: '薩爾斯堡中央車站旁百年啤酒餐廳，必點水煮牛肉與單人現烤舒芙蕾！',
-            boardingLabel: '15:15 哈修塔特回程渡輪碼頭（地圖）',
-            boardingQuery: 'Hallstatt Markt Schiffstation',
+            boardingLabel: '薩爾斯堡中央車站（地圖）',
+            boardingQuery: 'Salzburg Hauptbahnhof',
             map: 'https://maps.app.goo.gl/NpL7uqvrfRWP3A2aA?g_st=ic'
           }
         ]
@@ -809,7 +825,7 @@
         city: '薩爾斯堡 ➔ CK小鎮',
         title: '跨國前進波希米亞童話小鎮・中世紀地窖烤肉',
         alerts: [
-          '🚆 12:07 ÖBB 火車（0330 7303 4485 6201）➔ 林茲',
+          '🚆 12:07 ÖBB 火車➔ 林茲',
           '🚌 14:30 FlixBus ➔ 15:55 抵 CK 小鎮｜18:30 地窖烤肉'
         ],
         transit: '10:45 退房搭 Obus 4 號（往 Zentrum）至 Salzburg Hbf ➔ 12:07–13:14 搭 ÖBB 至 Linz Hbf ➔ 步行 6 分鐘至 Linz Wissensturm 巴士站轉 14:30 FlixBus ➔ 15:55 於「381 01 Český Krumlov 1, 捷克」下車步行 6–8 分鐘至民宿。',
@@ -842,7 +858,7 @@
             time: '16:05 – 18:15',
             tag: '童話夜遊',
             title: 'Vila Vyšehrad 入住 ＆ CK 小鎮黃昏夜遊',
-            desc: '確認碼 6187261410 (PIN 8581)，散步理髮師橋與協和廣場點燈。',
+            desc: '散步理髮師橋與協和廣場點燈。',
             map: 'https://www.google.com/maps/search/?api=1&query=Vila+Vy%C5%A1ehrad+%C4%8Cesk%C3%BD+Krumlov'
           },
           {
@@ -882,7 +898,7 @@
             time: '14:05 – 17:30',
             tag: 'RegioJet',
             title: 'RegioJet 巴士赴布拉格 ➔ Airbnb 入住',
-            desc: 'Airbnb 確認碼 HM5YCYJEQ9，放完行李 17:30 啟用 72h 交通票。',
+            desc: '放完行李 17:30 啟用 72h 交通票。',
             boardingLabel: '14:05 CK Špičák 第1月台上車處（地圖）',
             boardingUrl: 'https://maps.app.goo.gl/jB2aZny3quQtSD838',
             map: 'https://www.google.com/maps/search/?api=1&query=Podolsk%C3%A1+86+147+00+Praha+4'
@@ -1131,7 +1147,7 @@
             time: '10:30 – 05:25+1',
             tag: '平安返台',
             title: '中華航空 CI 068 直飛台北桃園',
-            desc: '訂位代號 F4R9OI｜1/1 10:30 起飛，1/2 清晨 05:25 平安抵達台灣！',
+            desc: '1/1 10:30 起飛，1/2 清晨 05:25 平安抵達台灣！',
             map: 'https://www.google.com/maps/search/?api=1&query=Taoyuan+International+Airport'
           }
         ]
@@ -1216,6 +1232,7 @@
     // ==================== STATE ====================
     let currentDayIndex = 0;
     let calcBuffer = '';
+    let calcCurrency = 'EUR';
     let pendingPhotoBase64 = '';
 
     // ==================== NAVIGATION ====================
@@ -1258,9 +1275,6 @@
         <div class="bg-cream border border-sand/80 rounded-2xl p-3 space-y-1.5">
           <div class="flex items-center justify-between">
             <span class="text-[11px] font-bold text-caramel">${h.city}</span>
-            <button onclick="copyText('${h.code}', '已複製 ${h.code}')" class="text-[11px] bg-ivory border border-sand px-2 py-0.5 rounded-full text-espresso font-medium active:scale-95">
-              ${h.code} <i class="fa-regular fa-copy ml-0.5 text-mocha"></i>
-            </button>
           </div>
           <div class="font-bold text-xs text-espresso">${h.name}</div>
           <div class="text-[11px] text-mocha">${h.addr}</div>
@@ -1454,33 +1468,39 @@
     }
 
     // ==================== WALLET & CALCULATOR ====================
-    function getRate() {
-      return parseFloat(localStorage.getItem('honeymoon_eur_rate') || '35.7');
+    const RATE_DEFAULTS = { EUR: 35.7, CZK: 1.45 };
+    function getRate(cur = 'EUR') {
+      const v = parseFloat(localStorage.getItem('honeymoon_' + cur.toLowerCase() + '_rate'));
+      return (!isNaN(v) && v > 0) ? v : RATE_DEFAULTS[cur];
     }
+    function currencySymbol(cur) { return cur === 'CZK' ? 'Kč' : '€'; }
 
     function setRateStatus(text) {
       const el = document.getElementById('rate-status');
       if (el) el.textContent = text;
     }
 
-    function updateRate() {
-      const r = parseFloat(document.getElementById('eur-rate').value);
+    function updateRate(cur) {
+      const input = document.getElementById(cur.toLowerCase() + '-rate');
+      const r = parseFloat(input.value);
       if (isNaN(r) || r <= 0) return;
-      localStorage.setItem('honeymoon_eur_rate', r);
-      localStorage.setItem('honeymoon_eur_rate_mode', 'manual');
+      localStorage.setItem('honeymoon_' + cur.toLowerCase() + '_rate', r);
+      localStorage.setItem('honeymoon_rate_mode', 'manual');
       setRateStatus('手動設定匯率');
       updateCalcDisplay();
       renderExpenses();
-      showToast('匯率已手動更新為 ' + r);
+      showToast(cur + ' 匯率已手動更新為 ' + r);
     }
 
-    async function fetchLiveEurRate(forceToast = false) {
-      const savedRate = getRate();
-      const savedDate = localStorage.getItem('honeymoon_eur_rate_date') || '';
-      if (!navigator.onLine) {
+    async function fetchLiveRates(forceToast = false) {
+      const savedDate = localStorage.getItem('honeymoon_rate_date') || '';
+      const offline = () => {
+        document.getElementById('eur-rate').value = getRate('EUR');
+        document.getElementById('czk-rate').value = getRate('CZK');
         setRateStatus(savedDate ? `離線·沿用 ${savedDate} 匯率` : '離線·沿用上次匯率');
-        return;
-      }
+        if (forceToast) showToast('目前無網路，沿用上次匯率');
+      };
+      if (!navigator.onLine) { offline(); return; }
       setRateStatus('更新最新匯率中...');
       const endpoints = [
         'https://open.er-api.com/v6/latest/EUR',
@@ -1495,25 +1515,40 @@
           if (!res.ok) continue;
           const data = await res.json();
           const twd = data && data.rates && data.rates.TWD;
-          if (twd && !isNaN(twd)) {
-            const rounded = Math.round(twd * 100) / 100;
+          const czkPerEur = data && data.rates && data.rates.CZK;
+          if (twd && czkPerEur && !isNaN(twd) && !isNaN(czkPerEur)) {
+            const eurRate = Math.round(twd * 100) / 100;
+            const czkRate = Math.round((twd / czkPerEur) * 1000) / 1000;
             const now = new Date();
             const dateTag = `${now.getMonth() + 1}/${now.getDate()}`;
-            localStorage.setItem('honeymoon_eur_rate', rounded);
-            localStorage.setItem('honeymoon_eur_rate_date', dateTag);
-            localStorage.setItem('honeymoon_eur_rate_mode', 'auto');
-            document.getElementById('eur-rate').value = rounded;
+            localStorage.setItem('honeymoon_eur_rate', eurRate);
+            localStorage.setItem('honeymoon_czk_rate', czkRate);
+            localStorage.setItem('honeymoon_rate_date', dateTag);
+            localStorage.setItem('honeymoon_rate_mode', 'auto');
+            document.getElementById('eur-rate').value = eurRate;
+            document.getElementById('czk-rate').value = czkRate;
             setRateStatus(`即時匯率 · ${dateTag} 已同步`);
             updateCalcDisplay();
             renderExpenses();
-            if (forceToast) showToast('已同步最新歐元匯率：' + rounded);
+            if (forceToast) showToast(`已同步匯率 EUR ${eurRate} / CZK ${czkRate}`);
             return;
           }
         } catch (e) {}
       }
-      document.getElementById('eur-rate').value = savedRate;
-      setRateStatus(savedDate ? `離線·沿用 ${savedDate} 匯率` : '離線·沿用上次匯率');
-      if (forceToast) showToast('目前無網路，沿用上次匯率 ' + savedRate);
+      offline();
+    }
+
+    function setCalcCurrency(cur) {
+      calcCurrency = cur;
+      const eurBtn = document.getElementById('calc-cur-eur');
+      const czkBtn = document.getElementById('calc-cur-czk');
+      const on = 'text-xs font-semibold px-2 py-0.5 rounded-full bg-caramel text-white';
+      const off = 'text-xs font-semibold px-2 py-0.5 rounded-full bg-white/15 text-sand';
+      if (eurBtn) eurBtn.className = cur === 'EUR' ? on : off;
+      if (czkBtn) czkBtn.className = cur === 'CZK' ? on : off;
+      const sel = document.getElementById('exp-currency');
+      if (sel) sel.value = cur;
+      updateCalcDisplay();
     }
 
     function calcInput(ch) {
@@ -1555,7 +1590,7 @@
         if (!isNaN(evalRes) && isFinite(evalRes)) num = evalRes;
       } catch (e) {}
       dispEl.textContent = (Math.round(num * 100) / 100).toLocaleString();
-      twdEl.textContent = 'NT$ ' + Math.round(num * getRate()).toLocaleString();
+      twdEl.textContent = 'NT$ ' + Math.round(num * getRate(calcCurrency)).toLocaleString();
     }
 
     function fillAmountFromCalc() {
@@ -1563,7 +1598,8 @@
       const val = parseFloat(calcBuffer);
       if (!isNaN(val) && val > 0) {
         document.getElementById('exp-amount').value = val;
-        showToast('已帶入金額 €' + val);
+        document.getElementById('exp-currency').value = calcCurrency;
+        showToast('已帶入金額 ' + currencySymbol(calcCurrency) + ' ' + val);
       }
     }
 
@@ -1602,14 +1638,15 @@
       const title = document.getElementById('exp-title').value.trim();
       const cat = document.getElementById('exp-cat').value;
       const amount = parseFloat(document.getElementById('exp-amount').value);
+      const currency = document.getElementById('exp-currency').value;
       if (!title || isNaN(amount) || amount <= 0) {
-        showToast('請輸入品項名稱與有效歐元金額');
+        showToast('請輸入品項名稱與有效金額');
         return;
       }
       const list = JSON.parse(localStorage.getItem('honeymoon_expenses') || '[]');
       const now = new Date();
       const dateStr = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-      list.unshift({ id: Date.now(), title, cat, amount, date: dateStr, photo: pendingPhotoBase64 });
+      list.unshift({ id: Date.now(), title, cat, amount, currency, date: dateStr, photo: pendingPhotoBase64 });
       localStorage.setItem('honeymoon_expenses', JSON.stringify(list));
       document.getElementById('exp-title').value = '';
       document.getElementById('exp-amount').value = '';
@@ -1627,11 +1664,15 @@
 
     function renderExpenses() {
       const list = JSON.parse(localStorage.getItem('honeymoon_expenses') || '[]');
-      const rate = getRate();
-      let totalEur = 0;
-      list.forEach(item => totalEur += item.amount);
+      let totalEur = 0, totalCzk = 0, totalTwd = 0;
+      list.forEach(item => {
+        const cur = item.currency || 'EUR';
+        if (cur === 'CZK') totalCzk += item.amount; else totalEur += item.amount;
+        totalTwd += item.amount * getRate(cur);
+      });
       document.getElementById('total-eur').textContent = '€ ' + totalEur.toFixed(2);
-      document.getElementById('total-twd').textContent = '≈ NT$ ' + Math.round(totalEur * rate).toLocaleString();
+      document.getElementById('total-czk').textContent = 'Kč ' + Math.round(totalCzk).toLocaleString();
+      document.getElementById('total-twd').textContent = '≈ NT$ ' + Math.round(totalTwd).toLocaleString();
       document.getElementById('exp-count').textContent = list.length + ' 筆紀錄';
 
       const container = document.getElementById('expense-list');
@@ -1639,7 +1680,10 @@
         container.innerHTML = `<div class="bg-ivory border border-sand rounded-2xl p-6 text-center text-xs text-mocha">尚未新增任何消費，使用上方計算機即可快速記帳！</div>`;
         return;
       }
-      container.innerHTML = list.map(item => `
+      container.innerHTML = list.map(item => {
+        const cur = item.currency || 'EUR';
+        const amt = cur === 'CZK' ? Math.round(item.amount).toLocaleString() : item.amount.toFixed(2);
+        return `
         <div class="bg-ivory border border-sand rounded-2xl p-3 shadow-sm flex items-center gap-3">
           ${item.photo
             ? `<img src="${item.photo}" class="w-14 h-14 rounded-xl object-cover border border-sand shrink-0" />`
@@ -1652,13 +1696,13 @@
             </div>
             <div class="font-bold text-xs text-espresso truncate mt-1">${item.title}</div>
             <div class="flex items-baseline gap-2 mt-0.5">
-              <span class="text-sm font-bold text-caramel">€ ${item.amount.toFixed(2)}</span>
-              <span class="text-[11px] text-mocha">≈ NT$ ${Math.round(item.amount * rate).toLocaleString()}</span>
+              <span class="text-sm font-bold text-caramel">${currencySymbol(cur)} ${amt}</span>
+              <span class="text-[11px] text-mocha">≈ NT$ ${Math.round(item.amount * getRate(cur)).toLocaleString()}</span>
             </div>
           </div>
           <button onclick="deleteExpense(${item.id})" class="text-mocha hover:text-roseclay p-1.5"><i class="fa-solid fa-trash-can text-xs"></i></button>
         </div>
-      `).join('');
+      `; }).join('');
     }
 
     // ==================== LISTS & CHECKLIST ====================
@@ -1827,7 +1871,8 @@
 
         // ==================== INIT ====================
     document.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('eur-rate').value = getRate();
+      document.getElementById('eur-rate').value = getRate('EUR');
+      document.getElementById('czk-rate').value = getRate('CZK');
       renderHotels();
       renderDaySelector();
       renderDayDetail();
@@ -1837,7 +1882,7 @@
       renderGlobalMemos();
       renderShopChecklist();
       renderWishItems();
-      fetchLiveEurRate(false);
+      fetchLiveRates(false);
     });
   </script>
 </body>
