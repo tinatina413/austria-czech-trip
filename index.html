@@ -597,12 +597,12 @@
         shortDate: '12/22',
         weekday: '週二',
         city: '維也納 ⇄ Parndorf',
-        title: 'Outlet 全日購物 ＆ 百年水煮牛肉晚宴',
+        title: 'Outlet 全日購物 ＆ 維也納小酒館晚餐',
         alerts: [
           '🚌 10:30 Opernring 3 專車出發（10:15 前報到）',
-          '🍽️ 18:30 已訂位 Plachutta Wollzeile'
+          '🍽️ 18:30 晚餐 Gasthaus Pöschl（未訂位，直接去；Plachutta 已取消）'
         ],
-        transit: '【方案 A】07:40 公寓出發搭 U3（往 Simmering）坐 4 站至 Zieglergasse 吃早餐；09:25 步行至 Neubaugasse 搭 U3 坐 2 站至 Volkstheater 轉 U2（往 Karlsplatz）坐 2 站至 Karlsplatz 站。',
+        transit: '【方案 A】07:40 公寓出發搭 U3（往 Simmering）坐 4 站至 Zieglergasse 吃早餐；09:45 前離開早餐店，步行至 Neubaugasse 搭 U3 坐 2 站至 Volkstheater 轉 U2（往 Seestadt）坐 2 站至 Karlsplatz 站，步行約 5 分鐘至 Opernring 3 上車處。晚餐：18:00 Opernring 下車後步行約 12 分鐘至 Gasthaus Pöschl（Weihburggasse 17），或搭 U1 至 Stephansplatz 再步行約 5 分鐘。',
         boardings: [
           { label: '07:45 U3 上車處 (Hütteldorfer Str.)', url: 'https://maps.app.goo.gl/DgaLoHp3N9G9THnL9' },
           { label: '09:31 U3 上車處 (Neubaugasse)', query: 'U3 Neubaugasse Wien' },
@@ -613,10 +613,10 @@
         ],
         events: [
           {
-            time: '08:00 – 09:25',
+            time: '08:30 – 09:45',
             tag: '早午餐',
             title: '早餐：Das Vivet 精品早午餐',
-            desc: '08:00 開門直接入座免排隊。',
+            desc: '已送 08:30 訂位申請（2 位），確認以店家 email 回覆為準；09:45 前離開前往 Opernring 3，10:15 前到上車點。',
             boardingLabel: '07:45 住宿旁 U3 上車處（地圖）',
             boardingUrl: 'https://maps.app.goo.gl/DgaLoHp3N9G9THnL9',
             map: 'https://maps.app.goo.gl/1NBookpbB3vScU3s5'
@@ -625,19 +625,19 @@
             time: '10:30 – 18:00',
             tag: '專車購物',
             title: 'Parndorf Designer Outlet 購物',
-            desc: '去程票 G0CCYC01YJC｜回程 17:00 票 G0CCY541YJB（滿 €75.01 記得開退稅單）。',
+            desc: '回程 17:00 上車（Dyson 旁），滿 €75.01 記得開退稅單。順路去 PADO 購物中心的 MediaMarkt 買 USB-A 對 Type-C 線。',
             boardingLabel: '10:30 歌劇院對面專車上車處（地圖）',
             boardingUrl: 'https://maps.app.goo.gl/MzFFStpHcXAWvFk9A',
             map: 'https://www.google.com/maps/search/?api=1&query=Designer+Outlet+Parndorf'
           },
           {
             time: '18:30 – 20:15',
-            tag: '已訂位',
-            title: '晚餐：Plachutta Wollzeile（已訂位）',
-            desc: '18:00 Opernring 下車直接步行 12 分鐘赴約，戰利品可寄放餐廳衣帽間。',
-            boardingLabel: 'outlet下車前往餐廳',
-            boardingUrl: 'https://maps.app.goo.gl/cLDnVx1GT7TGK4H5A',
-            map: 'https://maps.app.goo.gl/v54dJDe6QvADsFrv9?g_st=ic'
+            tag: '未訂位',
+            title: '晚餐：Gasthaus Pöschl（直接去碰運氣）',
+            desc: '每人約 €20–30，推薦小牛肉炸豬排、水煮牛肉。18:00 Opernring 下車步行約 12 分鐘抵達，越早到越有位子；沒位子就改去同街附近的 Figlmüller。Plachutta 訂位已取消。',
+            boardingLabel: 'outlet下車前往餐廳（步行路線）',
+            boardingUrl: 'https://www.google.com/maps/dir/?api=1&origin=Opernring+3+Wien&destination=Gasthaus+P%C3%B6schl+Weihburggasse+17+1010+Wien&travelmode=walking',
+            map: 'https://maps.app.goo.gl/UDBFNcp5xs7xLpen8?g_st=ic'
           },
           {
             time: '20:15 – 21:30',
@@ -1652,6 +1652,23 @@
       document.getElementById('photo-btn-text').textContent = '拍照 / 上傳收據';
     }
 
+    // 2026-12-21 消費備份：僅在紀錄遺失（清單為空）時自動還原，避免重複
+    const EXPENSE_SEED_1221 = [
+      { id: 12211733, title: '第一天超市', cat: '美食', amount: 10.82, currency: 'EUR', date: '12/21 17:33', photo: null },
+      { id: 12211603, title: '維也納住宿', cat: '其他', amount: 225.90, currency: 'EUR', date: '12/21 16:03', photo: null },
+      { id: 12211500, title: '聖誕市集飲料', cat: '美食', amount: 23.20, currency: 'EUR', date: '12/21 15:00', photo: null },
+      { id: 12211322, title: '12/21午餐', cat: '美食', amount: 58.60, currency: 'EUR', date: '12/21 13:22', photo: null },
+      { id: 12210822, title: '麥當勞 台幣$332', cat: '美食', amount: 9.40, currency: 'EUR', date: '12/21 08:22', photo: null },
+      { id: 12210731, title: '維也納機場到車站', cat: '交通', amount: 26.80, currency: 'EUR', date: '12/21 07:31', photo: null }
+    ];
+    function ensureExpenseSeed() {
+      const list = JSON.parse(localStorage.getItem('honeymoon_expenses') || '[]');
+      if (!list.length && !localStorage.getItem('honeymoon_seed_1221_restored')) {
+        localStorage.setItem('honeymoon_expenses', JSON.stringify(EXPENSE_SEED_1221));
+        localStorage.setItem('honeymoon_seed_1221_restored', '1');
+      }
+    }
+
     function addExpense() {
       const title = document.getElementById('exp-title').value.trim();
       const cat = document.getElementById('exp-cat').value;
@@ -1681,6 +1698,7 @@
     }
 
     function renderExpenses() {
+      ensureExpenseSeed();
       const list = JSON.parse(localStorage.getItem('honeymoon_expenses') || '[]');
       let totalEur = 0, totalCzk = 0, totalTwd = 0;
       list.forEach(item => {
