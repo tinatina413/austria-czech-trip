@@ -1,5 +1,5 @@
 // 奧捷蜜月旅離線快取
-const CACHE = 'austria-czech-trip-v6';
+const CACHE = 'austria-czech-trip-v7';
 const CORE = [
   './',
   './index.html',

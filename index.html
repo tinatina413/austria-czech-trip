@@ -1269,7 +1269,12 @@
     ];
 
     // ==================== STATE ====================
-    let currentDayIndex = 0;
+    let currentDayIndex = (() => {
+      const now = new Date();
+      const key = (now.getMonth() + 1) + '/' + now.getDate();
+      const map = { '12/20':0, '12/21':0, '12/22':1, '12/23':2, '12/24':3, '12/25':4, '12/26':5, '12/27':6, '12/28':7, '12/29':8, '12/30':9, '12/31':10, '1/1':11, '1/2':11 };
+      return key in map ? map[key] : 0;
+    })();
     let calcBuffer = '';
     let calcCurrency = 'EUR';
     let pendingPhotoBase64 = '';
