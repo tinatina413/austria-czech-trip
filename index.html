@@ -305,6 +305,11 @@
           </div>
         </div>
 
+        <div>
+          <label class="text-[11px] text-mocha block mb-1">台幣金額（選填，刷卡實際扣款；不填就用當下匯率換算並固定）</label>
+          <input id="exp-twd" type="number" step="1" placeholder="NT$（選填）" class="w-full bg-cream border border-sand rounded-xl px-3 py-2 text-sm font-semibold focus:outline-none focus:border-caramel" />
+        </div>
+
         <div id="photo-preview-wrap" class="hidden relative w-20 h-20 rounded-xl overflow-hidden border border-sand">
           <img id="photo-preview" src="" class="w-full h-full object-cover" />
           <button onclick="clearPhoto()" class="absolute top-1 right-1 bg-black/60 text-white w-5 h-5 rounded-full text-[10px] flex items-center justify-center">✕</button>
@@ -1700,6 +1705,7 @@
       const cat = document.getElementById('exp-cat').value;
       const amount = parseFloat(document.getElementById('exp-amount').value);
       const currency = document.getElementById('exp-currency').value;
+      const twdInput = parseFloat(document.getElementById('exp-twd').value);
       if (!title || isNaN(amount) || amount <= 0) {
         showToast('請輸入品項名稱與有效金額');
         return;
@@ -1707,13 +1713,31 @@
       const list = JSON.parse(localStorage.getItem('honeymoon_expenses') || '[]');
       const now = new Date();
       const dateStr = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-      list.unshift({ id: Date.now(), title, cat, amount, currency, date: dateStr, photo: pendingPhotoBase64 });
+      const rate = getRate(currency);
+      const twd = (!isNaN(twdInput) && twdInput > 0) ? Math.round(twdInput) : Math.round(amount * rate);
+      list.unshift({ id: Date.now(), title, cat, amount, currency, rate, twd, date: dateStr, photo: pendingPhotoBase64 });
       localStorage.setItem('honeymoon_expenses', JSON.stringify(list));
       document.getElementById('exp-title').value = '';
       document.getElementById('exp-amount').value = '';
+      document.getElementById('exp-twd').value = '';
       clearPhoto();
       renderExpenses();
       showToast('已新增消費紀錄');
+    }
+
+    function editTwd(id) {
+      let list = JSON.parse(localStorage.getItem('honeymoon_expenses') || '[]');
+      const item = list.find(i => i.id === id);
+      if (!item) return;
+      const cur = item.currency || 'EUR';
+      const current = item.twd != null ? item.twd : Math.round(item.amount * (item.rate || getRate(cur)));
+      const v = prompt('輸入這筆實際台幣金額（刷卡扣款）', current);
+      if (v === null) return;
+      const n = parseFloat(v);
+      if (isNaN(n) || n <= 0) { showToast('台幣金額不正確'); return; }
+      item.twd = Math.round(n);
+      localStorage.setItem('honeymoon_expenses', JSON.stringify(list));
+      renderExpenses();
     }
 
     function deleteExpense(id) {
@@ -1726,11 +1750,17 @@
     function renderExpenses() {
       ensureExpenseSeed();
       const list = JSON.parse(localStorage.getItem('honeymoon_expenses') || '[]');
+      let migrated = false;
+      list.forEach(item => {
+        const cur = item.currency || 'EUR';
+        if (item.twd == null) { item.rate = item.rate || getRate(cur); item.twd = Math.round(item.amount * item.rate); migrated = true; }
+      });
+      if (migrated) localStorage.setItem('honeymoon_expenses', JSON.stringify(list));
       let totalEur = 0, totalCzk = 0, totalTwd = 0;
       list.forEach(item => {
         const cur = item.currency || 'EUR';
         if (cur === 'CZK') totalCzk += item.amount; else totalEur += item.amount;
-        totalTwd += item.amount * getRate(cur);
+        totalTwd += item.twd;
       });
       document.getElementById('total-eur').textContent = '€ ' + totalEur.toFixed(2);
       document.getElementById('total-czk').textContent = 'Kč ' + Math.round(totalCzk).toLocaleString();
@@ -1759,7 +1789,7 @@
             <div class="font-bold text-xs text-espresso truncate mt-1">${item.title}</div>
             <div class="flex items-baseline gap-2 mt-0.5">
               <span class="text-sm font-bold text-caramel">${currencySymbol(cur)} ${amt}</span>
-              <span class="text-[11px] text-mocha">≈ NT$ ${Math.round(item.amount * getRate(cur)).toLocaleString()}</span>
+              <button onclick="editTwd(${item.id})" class="text-[11px] text-mocha underline decoration-dotted">NT$ ${Math.round(item.twd).toLocaleString()} ✎</button>
             </div>
           </div>
           <button onclick="deleteExpense(${item.id})" class="text-mocha hover:text-roseclay p-1.5"><i class="fa-solid fa-trash-can text-xs"></i></button>
