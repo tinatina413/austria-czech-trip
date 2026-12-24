@@ -1740,10 +1740,35 @@
       renderExpenses();
     }
 
+    function editExpense(id) {
+      let list = JSON.parse(localStorage.getItem('honeymoon_expenses') || '[]');
+      const item = list.find(i => i.id === id);
+      if (!item) return;
+      const title = prompt('品項名稱', item.title);
+      if (title === null) return;
+      if (!title.trim()) { showToast('品項名稱不能空白'); return; }
+      const amtStr = prompt(`金額（${item.currency || 'EUR'}）`, item.amount);
+      if (amtStr === null) return;
+      const amount = parseFloat(amtStr);
+      if (isNaN(amount) || amount <= 0) { showToast('金額不正確'); return; }
+      const cat = prompt('分類（美食／交通／購物／住宿／其他，可加 emoji）', item.cat);
+      if (cat === null) return;
+      item.title = title.trim();
+      if (amount !== item.amount) {
+        item.amount = amount;
+        item.rate = getRate(item.currency || 'EUR');
+        item.twd = Math.round(amount * item.rate);
+      }
+      if (cat.trim()) item.cat = cat.trim();
+      localStorage.setItem('honeymoon_expenses', JSON.stringify(list));
+      renderExpenses();
+      showToast('已更新消費紀錄');
+    }
+
     function deleteExpense(id) {
       let list = JSON.parse(localStorage.getItem('honeymoon_expenses') || '[]');
       const target = list.find(item => item.id === id);
-      const label = target ? `${target.name || '這筆消費'}（${target.currency || 'EUR'} ${target.amount}）` : '這筆消費';
+      const label = target ? `${target.title || '這筆消費'}（${target.currency || 'EUR'} ${target.amount}）` : '這筆消費';
       if (!confirm(`確定要刪除「${label}」嗎？刪除後無法復原。`)) return;
       list = list.filter(item => item.id !== id);
       localStorage.setItem('honeymoon_expenses', JSON.stringify(list));
@@ -1795,6 +1820,7 @@
               <button onclick="editTwd(${item.id})" class="text-[11px] text-mocha underline decoration-dotted">NT$ ${Math.round(item.twd).toLocaleString()} ✎</button>
             </div>
           </div>
+          <button onclick="editExpense(${item.id})" class="text-mocha hover:text-caramel p-1.5"><i class="fa-solid fa-pen text-xs"></i></button>
           <button onclick="deleteExpense(${item.id})" class="text-mocha hover:text-roseclay p-1.5"><i class="fa-solid fa-trash-can text-xs"></i></button>
         </div>
       `; }).join('');
