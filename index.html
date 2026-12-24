@@ -1742,6 +1742,9 @@
 
     function deleteExpense(id) {
       let list = JSON.parse(localStorage.getItem('honeymoon_expenses') || '[]');
+      const target = list.find(item => item.id === id);
+      const label = target ? `${target.name || '這筆消費'}（${target.currency || 'EUR'} ${target.amount}）` : '這筆消費';
+      if (!confirm(`確定要刪除「${label}」嗎？刪除後無法復原。`)) return;
       list = list.filter(item => item.id !== id);
       localStorage.setItem('honeymoon_expenses', JSON.stringify(list));
       renderExpenses();
