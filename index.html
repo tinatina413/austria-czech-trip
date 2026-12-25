@@ -1008,16 +1008,28 @@
           '🚡 持 PID 72h 交通票搭乘佩特任山纜車完全免費！',
           '🏰 建議預約 Lobkowicz 皇宮露台午餐'
         ],
-        transit: '09:05 Kublov 搭 17 號電車至 Jiráskovo náměstí ➔ 轉 22/23 號電車（往 Bílá Hora）坐 2 站至 Újezd 站搭纜車上山。',
+        transit: '09:05 住宿步行至 Dvorce 站搭 20 號電車（往 Divoká Šárka 方向）直達 Újezd 站下車，約 22 分鐘，09:30 到 artic Bakehouse 吃早餐，吃完旁邊就是佩特任山纜車站。',
         boardings: [
-          { label: '09:05 住宿旁 17 號電車上車處 (Kublov)', url: 'https://maps.app.goo.gl/z9y6tTd96aJ1G56WA' },
-          { label: '22/23 號電車轉乘上車處 (Jiráskovo náměstí)', query: 'Jiráskovo náměstí Praha' },
+          { label: '09:05 住宿步行至 Dvorce 站搭 20 號電車上車處', query: 'Dvorce tram stop Praha' },
+          { label: '住宿 ➔ artic Bakehouse 完整路線（Google Maps）', url: 'https://maps.app.goo.gl/SCLFKqcMth78HzYEA?g_st=ic' },
           { label: '佩特任山纜車山下站上車處 (Újezd)', query: 'Lanovka na Petřín Újezd' },
           { label: '傍晚小城區回程上車處 (Malostranské náměstí)', query: 'Malostranské náměstí Praha' }
         ],
         events: [
           {
-            time: '09:30 – 12:00',
+            time: '09:30 – 10:15',
+            tag: '烘焙早餐',
+            title: '早餐：artic Bakehouse（Újezd 11）',
+            desc: '佩特任山纜車站旁的熱門烘焙店（4.7 星），可頌與酸種麵包有名，平日 07:00 開門。09:05 住宿步行至 Dvorce 站搭 20 號電車直達 Újezd，約 22 分鐘。當天多雲體感約 3°C、風大，買好帶上山找背風處吃，或店內有位就坐著吃。',
+            boardingLabel: 'Dvorce 站 20 號電車上車處（地圖）',
+            boardingQuery: 'Dvorce tram stop Praha',
+            map: 'https://maps.app.goo.gl/MnRZMnJt2seesbZX7?g_st=ic',
+            multiMaps: [
+              { label: '住宿 ➔ artic Bakehouse 路線（Google Maps）', url: 'https://maps.app.goo.gl/SCLFKqcMth78HzYEA?g_st=ic' }
+            ]
+          },
+          {
+            time: '10:15 – 12:00',
             tag: '免費纜車',
             title: '佩特任山纜車 ➔ 瞭望塔 ➔ 斯特拉霍夫修道院',
             desc: '從山頂一路順坡往下走最省力，俯瞰整個布拉格金色紅屋頂。',
@@ -1087,7 +1099,17 @@
             tag: '手搖救援',
             title: 'PUNCHY CUP 珍珠奶茶（亞洲胃救援）',
             desc: '瓦茨拉夫廣場旁 Jindřišská 街的 K-POP 主題手搖店，營業 11:00–21:00。採買完來一杯珍奶緩解思鄉，喝完再去高堡看黃昏。',
-            map: 'https://maps.app.goo.gl/1Jr7LTLAJwJfAeX19?g_st=ic'
+            map: 'https://maps.app.goo.gl/1Jr7LTLAJwJfAeX19?g_st=ic',
+            multiMaps: [
+              { label: 'Comebuy Jindřišská 店（地圖）', url: 'https://www.google.com/maps/search/?api=1&query=Comebuy+Jind%C5%99i%C5%A1sk%C3%A1+888%2F19+Praha' }
+            ]
+          },
+          {
+            time: '15:10 – 15:30',
+            tag: '手搖續攤',
+            title: 'Comebuy 珍珠奶茶（Jindřišská 888/19）',
+            desc: '台灣品牌 Comebuy 就在 PUNCHY CUP 同一條街，珍珠奶茶約 129 CZK，營業至 21:00。兩間背對背比較，喝完再去高堡看黃昏；瓦茨拉夫廣場另有分店（Václavské náměstí 785/28）。',
+            map: 'https://www.google.com/maps/search/?api=1&query=Comebuy+Jind%C5%99i%C5%A1sk%C3%A1+888%2F19+Praha'
           },
           {
             time: '15:30 – 17:00',
