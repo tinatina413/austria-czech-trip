@@ -536,7 +536,7 @@
       {
         city: '布拉格（12/27–01/01｜5晚）',
         name: 'Flat for two near the river (Podolí)',
-        addr: 'Podolská 86, 147 00 Praha 4',
+        addr: 'Podolí 住宿, 147 00 Praha 4',
         note: '15:00 後入住，11:00 前退房，近 17 號電車與高堡',
         map: 'https://www.google.com/maps/search/?api=1&query=Podolsk%C3%A1+86+147+00+Praha+4'
       }
@@ -911,7 +911,7 @@
         city: 'CK 小鎮 ➔ 布拉格',
         title: '日光城堡全景 ＆ 進駐百塔之城布拉格',
         alerts: [
-          '🚌 14:05 RegioJet（票號 9258106090，下層 11/12 號座）',
+          '🚌 14:05 RegioJet（下層 11/12 號座）',
           '🍽️ 18:45 已訂位 Pasta Fresca'
         ],
         transit: '【進布拉格】16:45 抵 Na Knížecí 後用 Bolt 叫車至 Podolí 民宿（約 10 分鐘）。【17:30 啟用 PID 72h 票（330 CZK）】於 Kublov 搭 17 號電車（往 Vozovna Kobylisy）進老城區。',
@@ -1003,16 +1003,17 @@
         shortDate: '12/29',
         weekday: '週二',
         city: '佩特任山 ＆ 布拉格城堡',
-        title: '免費纜車登頂俯瞰紅屋頂・順坡漫遊城堡區',
+        title: '纜車登頂・瞭望塔半價・城堡區免費逛',
         alerts: [
-          '🚡 持 PID 72h 交通票搭乘佩特任山纜車完全免費！',
-          '🏰 建議預約 Lobkowicz 皇宮露台午餐'
+          '🚡 PID 三日票搭佩特任纜車免費；瞭望塔 10:00–11:00 半價 125 CZK/人，10:40 前買票',
+          '🧥 多雲 6–8°C、體感約 2–4°C、風大：發熱衣＋毛衣＋防風厚外套、帽子圍巾手套、暖暖包',
+          '🏰 城堡區只逛免費庭院與外觀，不買門票'
         ],
-        transit: '09:05 住宿步行至 Dvorce 站搭 20 號電車（往 Divoká Šárka 方向）直達 Újezd 站下車，約 22 分鐘，09:30 到 artic Bakehouse 吃早餐，吃完旁邊就是佩特任山纜車站。',
+        transit: '09:05 住宿步行至 Dvorce 站搭 20 號電車（往 Divoká Šárka）直達 Újezd，約 22 分鐘。早餐後搭纜車上山，順坡往城堡區走，下午小城區散步。',
         boardings: [
-          { label: '09:05 住宿步行至 Dvorce 站搭 20 號電車上車處', query: 'Dvorce tram stop Praha' },
+          { label: '09:05 Dvorce 站 20 號電車上車處', query: 'Dvorce tram stop Praha' },
           { label: '住宿 ➔ artic Bakehouse 完整路線（Google Maps）', url: 'https://maps.app.goo.gl/SCLFKqcMth78HzYEA?g_st=ic' },
-          { label: '佩特任山纜車山下站上車處 (Újezd)', query: 'Lanovka na Petřín Újezd' },
+          { label: '佩特任纜車山下站 (Újezd)', query: 'Lanovka na Petřín Újezd' },
           { label: '傍晚小城區回程上車處 (Malostranské náměstí)', query: 'Malostranské náměstí Praha' }
         ],
         events: [
@@ -1020,40 +1021,66 @@
             time: '09:30 – 10:15',
             tag: '烘焙早餐',
             title: '早餐：artic Bakehouse（Újezd 11）',
-            desc: '佩特任山纜車站旁的熱門烘焙店（4.7 星），可頌與酸種麵包有名，平日 07:00 開門。09:05 住宿步行至 Dvorce 站搭 20 號電車直達 Újezd，約 22 分鐘。當天多雲體感約 3°C、風大，買好帶上山找背風處吃，或店內有位就坐著吃。',
+            desc: '纜車站旁烘焙店，平日 07:00 開門。店內有位就坐著吃，10:15 前出發搭纜車，趕瞭望塔半價時段。',
             boardingLabel: 'Dvorce 站 20 號電車上車處（地圖）',
             boardingQuery: 'Dvorce tram stop Praha',
             map: 'https://maps.app.goo.gl/MnRZMnJt2seesbZX7?g_st=ic',
             multiMaps: [
-              { label: '住宿 ➔ artic Bakehouse 路線（Google Maps）', url: 'https://maps.app.goo.gl/SCLFKqcMth78HzYEA?g_st=ic' }
+              { label: 'artic Bakehouse（地圖）', url: 'https://www.google.com/maps/search/?api=1&query=artic%20Bakehouse%20%C3%9Ajezd%2011%20Praha' },
+              { label: 'Újezd 電車站（地圖）', url: 'https://www.google.com/maps/search/?api=1&query=%C3%9Ajezd%20tram%20stop%20Praha' }
             ]
           },
           {
             time: '10:15 – 12:00',
-            tag: '免費纜車',
-            title: '佩特任山纜車 ➔ 瞭望塔 ➔ 斯特拉霍夫修道院',
-            desc: '從山頂一路順坡往下走最省力，俯瞰整個布拉格金色紅屋頂。',
-            boardingLabel: '佩特任山纜車山下站上車處（地圖）',
+            tag: '纜車＋瞭望塔',
+            title: '佩特任纜車 ➔ 瞭望塔',
+            desc: '先搭纜車上山（PID 票免費），再走去瞭望塔買票。10:00–11:00 半價 125 CZK/人，目標 10:40 前買到；排隊太長或風太大就放棄上塔，不硬等。斯特拉霍夫修道院庭院與景觀免費，圖書館 220 CZK 只能在門口看，預設不買。',
+            boardingLabel: '佩特任纜車山下站上車處（地圖）',
             boardingQuery: 'Lanovka na Petřín Újezd',
-            map: 'https://www.google.com/maps/search/?api=1&query=Pet%C5%99%C3%ADn+Lookout+Tower'
+            map: 'https://www.google.com/maps/search/?api=1&query=Pet%C5%99%C3%ADn%20Lookout%20Tower%20Praha',
+            multiMaps: [
+              { label: '佩特任纜車山下站（地圖）', url: 'https://www.google.com/maps/search/?api=1&query=Lanovka%20na%20Pet%C5%99%C3%ADn%20%C3%9Ajezd' },
+              { label: '佩特任瞭望塔（地圖）', url: 'https://www.google.com/maps/search/?api=1&query=Pet%C5%99%C3%ADn%20Lookout%20Tower%20Praha' },
+              { label: '斯特拉霍夫修道院（地圖）', url: 'https://www.google.com/maps/search/?api=1&query=Strahov%20Monastery%20Praha' }
+            ]
           },
           {
-            time: '12:00 – 16:30',
-            tag: '城堡區',
-            title: '布拉格城堡區（聖維特大教堂）＆ 皇宮露台午餐',
-            desc: '午餐推薦 Lobkowicz Palace Restaurant 全景露台，午後沿階梯散步至列儂牆。',
-            map: 'https://maps.app.goo.gl/vXgBfky1Va5JZ5MX8'
+            time: '12:30 – 14:00',
+            tag: '午餐',
+            title: '午餐：Baráčnická rychta（Tržiště 23）',
+            desc: '小城區捷克餐廳，已決定改吃這家（取代 Lobkowicz 露台）。未訂位，12:30 左右到避開尖峰。',
+            map: 'https://maps.app.goo.gl/kVLPUueNK2HbeRT7A?g_st=ic',
+            multiMaps: [
+              { label: 'Baráčnická rychta（地圖）', url: 'https://www.google.com/maps/search/?api=1&query=Bar%C3%A1%C4%8Dnick%C3%A1%20rychta%20Tr%C5%BEi%C5%A1t%C4%9B%2023%20Praha' }
+            ]
           },
           {
-            time: '18:30 – 20:00',
-            tag: '南義料理',
-            title: '晚餐：Ristorante Gastronomia i Trulli',
-            desc: '回到 Podolí 住宿附近享用高評價南義手工義大利麵。備案：Izumi（日式料理），當天看感覺二選一，想吃清爽一點就換 Izumi。',
+            time: '14:00 – 17:00',
+            tag: '城堡區免費逛',
+            title: '布拉格城堡區（不買票）➔ 小城廣場 ➔ Nerudova 街 ➔ Mostecká 街',
+            desc: '只逛城堡庭院、聖維特大教堂外觀與觀景點，不買門票。之後順坡下小城區：小城廣場、Nerudova 街、Mostecká 街。煙囪捲看心情：U Kajetána（Nerudova 248/17）原味熱肉桂，備案 Staropražské tradiční Trdlo（Mostecká 55）。',
+            map: 'https://www.google.com/maps/search/?api=1&query=Prague%20Castle',
+            multiMaps: [
+              { label: '布拉格城堡（地圖）', url: 'https://www.google.com/maps/search/?api=1&query=Prague%20Castle' },
+              { label: '聖維特大教堂（地圖）', url: 'https://www.google.com/maps/search/?api=1&query=St%20Vitus%20Cathedral%20Praha' },
+              { label: '小城廣場（地圖）', url: 'https://www.google.com/maps/search/?api=1&query=Malostransk%C3%A9%20n%C3%A1m%C4%9Bst%C3%AD%20Praha' },
+              { label: 'Nerudova 街（地圖）', url: 'https://www.google.com/maps/search/?api=1&query=Nerudova%20Praha' },
+              { label: 'Mostecká 街（地圖）', url: 'https://www.google.com/maps/search/?api=1&query=Mosteck%C3%A1%20Praha' },
+              { label: 'U Kajetána 煙囪捲（地圖）', url: 'https://www.google.com/maps/search/?api=1&query=U%20Kajet%C3%A1na%20Nerudova%20248/17%20Praha' },
+              { label: 'Staropražské tradiční Trdlo（地圖）', url: 'https://www.google.com/maps/search/?api=1&query=Staropra%C5%BEsk%C3%A9%20tradi%C4%8Dn%C3%AD%20Trdlo%20Mosteck%C3%A1%2055%20Praha' }
+            ]
+          },
+          {
+            time: '晚上',
+            tag: '晚餐看心情',
+            title: '晚餐：未定，看當天心情',
+            desc: '不預先綁定。原備案 i Trulli（南義）與 Izumi（日式）在住宿附近，想吃再去；太累就近解決或回住宿休息。',
             boardingLabel: '小城區回程電車上車處（地圖）',
             boardingQuery: 'Malostranské náměstí Praha',
             map: 'https://maps.app.goo.gl/zd5VeSNGApn6YEKK6?g_st=ic',
             multiMaps: [
-              { label: '備案 Izumi（開啟 Google Maps）', url: 'https://maps.app.goo.gl/2ypMQW38BGrSwWUa6?g_st=ic' }
+              { label: '備案 i Trulli（地圖）', url: 'https://www.google.com/maps/search/?api=1&query=Ristorante%20Gastronomia%20i%20Trulli%20Praha' },
+              { label: '備案 Izumi（地圖）', url: 'https://maps.app.goo.gl/2ypMQW38BGrSwWUa6?g_st=ic' }
             ]
           }
         ]
@@ -1062,73 +1089,74 @@
         id: 'd10',
         shortDate: '12/30',
         weekday: '週三',
-        city: '布拉格新城 ＆ 高堡區',
-        title: '世界最美帝國咖啡館・伴手禮採買・高堡黃昏',
+        city: '帝國咖啡館 ＆ 高堡 ＆ 瓦茨拉夫廣場',
+        title: '一般早餐・高堡・義大利午餐・逛街・拉麵',
         alerts: [
-          '⏰ PID 72h 交通票於今日 17:30 到期',
-          '🛍️ 菠丹妮、蔓菲蘿、刺蝟色鉛筆、Moser 水晶與 BILLA 超市集中採買'
+          '⏰ 10:29 回程機位提醒：確認 CI 068 自動報到座位，兩人要坐一起',
+          '🎫 PID 三日票 17:24 到期：去拉麵若 17:24 前到達不用買票；若車程跨過 17:24，去程與回住宿各買一張 App 30 分鐘票（36 CZK/人，上車前至少 1 分鐘啟用）',
+          '🛍️ Quadrio 與 Máj Tesco 12/28 已去過，今天不重複'
         ],
-        transit: '09:05 Kublov 搭 3 號電車（往 Březiněveská / Kobylisy）坐 8 站一車直達 Masarykovo nádraží 站即達帝國咖啡館。',
+        transit: '早上搭電車去 Café Imperial，早餐後往高堡，午餐 San Carlo 在高堡與瓦茨拉夫廣場中間順路，下午逛街，晚上拉麵。',
         boardings: [
-          { label: '09:05 住宿旁 3 號電車上車處 (Kublov)', url: 'https://maps.app.goo.gl/5tDrycKhYUiUBLqB9' },
-          { label: '午後往高堡 3 號電車上車處 (Václavské náměstí)', query: 'Václavské náměstí Praha' },
-          { label: '高堡區回程上車處 (Lazarská)', url: 'https://maps.app.goo.gl/VxM7UW6T1Niie4u38' }
+          { label: '住宿旁電車上車處 (Kublov)', url: 'https://maps.app.goo.gl/5tDrycKhYUiUBLqB9' },
+          { label: '瓦茨拉夫廣場電車站', query: 'Václavské náměstí Praha' }
         ],
         events: [
           {
-            time: '09:30 – 11:00',
-            tag: '宮廷早午餐',
-            title: '早午餐：Café Imperial 百年帝國咖啡館',
-            desc: '必點班尼迪克蛋、帝國經典早餐套餐與維也納牛奶咖啡。',
-            boardingLabel: '09:05 住宿旁 3 號電車上車處（地圖）',
+            time: '09:00 – 10:15',
+            tag: '一般早餐',
+            title: '早餐：Café Imperial（不吃自助）',
+            desc: '09:00–09:30 到場排一般早餐，10:30 結束，不要點自助。參考：帝國早餐約 349 CZK、英式 338 CZK、班尼迪克蛋 287 CZK。',
+            boardingLabel: '住宿旁電車上車處（地圖）',
             boardingUrl: 'https://maps.app.goo.gl/5tDrycKhYUiUBLqB9',
-            map: 'https://maps.app.goo.gl/p9ewkWYXcEc5rxXUA'
+            map: 'https://maps.app.goo.gl/p9ewkWYXcEc5rxXUA',
+            multiMaps: [
+              { label: 'Café Imperial（地圖）', url: 'https://www.google.com/maps/search/?api=1&query=Caf%C3%A9%20Imperial%20Praha' }
+            ]
           },
           {
-            time: '11:30 – 14:30',
-            tag: '伴手禮採買',
-            title: '瓦茨拉夫廣場 ＆ Quadrio 百貨伴手禮採買',
-            desc: '看旋轉卡夫卡頭像、採買菠丹妮、蔓菲蘿、Koh-i-Noor 刺蝟色鉛筆、Moser 水晶與超市 BILLA 伴手禮，順路逛 New Yorker（Na Příkopě 388/1，09:00–21:00）與吃 Krusta Artisan Bakery 精緻煙囪捲。',
+            time: '10:45 – 12:15',
+            tag: '高堡區',
+            title: '高堡區 Vyšehrad',
+            desc: '白天逛城牆、聖彼得與保羅聖殿外觀、俯瞰伏爾塔瓦河。12:15 左右往北去午餐。',
+            map: 'https://www.google.com/maps/search/?api=1&query=Vy%C5%A1ehrad%20Praha',
             multiMaps: [
+              { label: '高堡 Vyšehrad（地圖）', url: 'https://www.google.com/maps/search/?api=1&query=Vy%C5%A1ehrad%20Praha' },
+              { label: '聖彼得與保羅聖殿（地圖）', url: 'https://www.google.com/maps/search/?api=1&query=Basilica%20of%20St%20Peter%20and%20St%20Paul%20Vy%C5%A1ehrad' }
+            ]
+          },
+          {
+            time: '12:45 – 14:00',
+            tag: '午餐',
+            title: '午餐：San Carlo Dittrichova（Dittrichova 20）',
+            desc: '義大利餐廳，在高堡往瓦茨拉夫廣場的路上。週三 11:30 開門。義大利麵約 235–325 CZK、披薩約 195–365 CZK，吃清爽一點避開肉類大餐。',
+            map: 'https://maps.app.goo.gl/FwAR2Fjhtq4VChP76?g_st=ic',
+            multiMaps: [
+              { label: 'San Carlo Dittrichova（地圖）', url: 'https://www.google.com/maps/search/?api=1&query=San%20Carlo%20Dittrichova%2020%20Praha' }
+            ]
+          },
+          {
+            time: '14:30 – 17:00',
+            tag: '逛街',
+            title: '瓦茨拉夫廣場逛街 ＆ 珍珠奶茶',
+            desc: 'New Yorker（Na Příkopě 388/1）與周邊採買，珍奶選 PUNCHY CUP 或 Comebuy（都在 Jindřišská 街）。17:00 左右決定去拉麵的交通，看是否趕在 17:24 前到達。',
+            map: 'https://www.google.com/maps/search/?api=1&query=Wenceslas%20Square%20Praha',
+            multiMaps: [
+              { label: '瓦茨拉夫廣場（地圖）', url: 'https://www.google.com/maps/search/?api=1&query=Wenceslas%20Square%20Praha' },
               { label: 'New Yorker Na Příkopě（地圖）', url: 'https://maps.app.goo.gl/EqW84y9cgCE8eFTRA?g_st=ic' },
-              { label: 'OC Quadrio 百貨（地圖）', url: 'https://www.google.com/maps/search/?api=1&query=Quadrio+Praha' },
-              { label: 'Krusta Artisan Bakery（地圖）', url: 'https://www.google.com/maps/search/?api=1&query=Krusta+Artisan+Bakery+Praha' }
+              { label: 'PUNCHY CUP（地圖）', url: 'https://www.google.com/maps/search/?api=1&query=PUNCHY%20CUP%20Jind%C5%99i%C5%A1sk%C3%A1%20Praha' },
+              { label: 'Comebuy Jindřišská（地圖）', url: 'https://www.google.com/maps/search/?api=1&query=Comebuy%20Jind%C5%99i%C5%A1sk%C3%A1%20888/19%20Praha' }
             ]
           },
           {
-            time: '14:30 – 15:10',
-            tag: '手搖救援',
-            title: 'PUNCHY CUP 珍珠奶茶（亞洲胃救援）',
-            desc: '瓦茨拉夫廣場旁 Jindřišská 街的 K-POP 主題手搖店，營業 11:00–21:00。採買完來一杯珍奶緩解思鄉，喝完再去高堡看黃昏。',
-            map: 'https://maps.app.goo.gl/1Jr7LTLAJwJfAeX19?g_st=ic',
-            multiMaps: [
-              { label: 'Comebuy Jindřišská 店（地圖）', url: 'https://www.google.com/maps/search/?api=1&query=Comebuy+Jind%C5%99i%C5%A1sk%C3%A1+888%2F19+Praha' }
-            ]
-          },
-          {
-            time: '15:10 – 15:30',
-            tag: '手搖續攤',
-            title: 'Comebuy 珍珠奶茶（Jindřišská 888/19）',
-            desc: '台灣品牌 Comebuy 就在 PUNCHY CUP 同一條街，珍珠奶茶約 129 CZK，營業至 21:00。兩間背對背比較，喝完再去高堡看黃昏；瓦茨拉夫廣場另有分店（Václavské náměstí 785/28）。',
-            map: 'https://www.google.com/maps/search/?api=1&query=Comebuy+Jind%C5%99i%C5%A1sk%C3%A1+888%2F19+Praha'
-          },
-          {
-            time: '15:30 – 17:00',
-            tag: '河畔黃昏',
-            title: '高堡區（Vyšehrad）俯瞰伏爾塔瓦河黃昏',
-            desc: '離 Podolí 住宿僅一站距離，聖彼得與保羅聖殿與城牆夜景極美。',
-            boardingLabel: '新城區往高堡 3 號電車上車處（地圖）',
-            boardingQuery: 'Václavské náměstí Praha',
-            map: 'https://www.google.com/maps/search/?api=1&query=Vy%C5%A1ehrad+Praha'
-          },
-          {
-            time: '18:30 – 20:00',
+            time: '18:00 – 19:30',
             tag: '日式拉麵',
-            title: '晚餐：Takumi Quadrio 日式拉麵',
-            desc: '熱騰騰濃郁日式拉麵（無需訂位）。',
-            boardingLabel: '高堡區上車處 Lazarská（地圖）',
-            boardingUrl: 'https://maps.app.goo.gl/VxM7UW6T1Niie4u38',
-            map: 'https://maps.app.goo.gl/4TeBHtDXRyAhS2zQ6'
+            title: '晚餐：Takumi 日式拉麵',
+            desc: '票券規則：去程 17:24 前到達不用買；跨過 17:24 就去程買一張 App 30 分鐘票（17:23 前啟用接上三日票），回住宿再買一張。車程加轉車超過 30 分鐘改買 90 分鐘票（App 46 CZK）。Tesco 拉麵後看心情，不必去。',
+            map: 'https://maps.app.goo.gl/4TeBHtDXRyAhS2zQ6',
+            multiMaps: [
+              { label: 'Takumi 拉麵（地圖）', url: 'https://www.google.com/maps/search/?api=1&query=Takumi%20Quadrio%20Praha' }
+            ]
           }
         ]
       },
@@ -1136,53 +1164,87 @@
         id: 'd11',
         shortDate: '12/31',
         weekday: '週四跨年夜',
-        city: '布拉格跨年狂歡',
-        title: '百年羅浮咖啡館・大窖現拉生啤跨年晚宴',
+        city: '布拉格跨年',
+        title: '羅浮早午餐・跳舞的房子・跨年晚餐・河岸倒數',
         alerts: [
+          '🎫 早上第一次搭車前啟用 App 24 小時票（140 CZK/人，上車前至少 1 分鐘啟用）',
           '🍽️ 19:30 已訂位 Lokál U Bílé kuželky',
-          '🚕 今晚睡前務必預約明早 06:30 Bolt 送機（10:30 飛機）'
+          '🚕 去機場的車已訂好，今晚不用再訂；確認上車時間與地點即可',
+          '🎆 布拉格市中心沒有官方煙火秀，不要期待煙火，跨年重點是老城廣場音樂與河岸氛圍'
         ],
-        transit: '今日用 PID App 買 24h 票（120 CZK）。跨年夜 18:00 後市中心部分電車改道，建議多利用地鐵（延長營運）。',
+        transit: '白天步行加電車，晚上晚餐後步行去老城廣場，23:30 移到 Smetana 河岸避開最擠的人潮。跨年夜地鐵延長到約 02:30、夜間電車約 15 分鐘一班，回住宿用 24 小時票即可。',
         boardings: [
-          { label: '早餐後往羅浮咖啡館上車處 (Podolská vodárna)', url: 'https://maps.app.goo.gl/zDCpEjb7MKdBxn95A' },
-          { label: '下午回民宿休息上車處 (Národní třída)', query: 'Národní třída Praha' },
-          { label: '傍晚往跨年晚餐上車處 (Kublov)', url: 'https://maps.app.goo.gl/5tDrycKhYUiUBLqB9' },
-          { label: '跨夜回民宿地鐵/叫車處 (Malostranská)', query: 'Malostranská Praha' }
+          { label: '住宿旁電車上車處 (Kublov)', url: 'https://maps.app.goo.gl/5tDrycKhYUiUBLqB9' },
+          { label: '跨夜回住宿地鐵站 (Malostranská)', query: 'Malostranská Praha' }
         ],
         events: [
           {
-            time: '09:30 – 10:30',
-            tag: '散步早餐',
-            title: '早餐：Cheecup 起司蛋糕與精品咖啡',
-            desc: 'Podolí 住宿步行 4 分鐘即達。',
-            map: 'https://maps.app.goo.gl/eDnWf84UcZKVRGjJA?g_st=ic'
+            time: '10:00 – 11:30',
+            tag: '早午餐',
+            title: '早午餐：Café Louvre 羅浮咖啡館',
+            desc: '不吃早餐，直接 10:00 到吃早午餐。跨年當天菜單可能與平日不同，以現場為準。',
+            boardingLabel: '住宿旁電車上車處（地圖）',
+            boardingUrl: 'https://maps.app.goo.gl/5tDrycKhYUiUBLqB9',
+            map: 'https://maps.app.goo.gl/GGkfvwK2SCCipqrJA',
+            multiMaps: [
+              { label: 'Café Louvre（地圖）', url: 'https://www.google.com/maps/search/?api=1&query=Caf%C3%A9%20Louvre%20Praha' }
+            ]
           },
           {
-            time: '11:00 – 14:30',
-            tag: '百年咖啡館',
-            title: '午餐：Café Louvre 羅浮咖啡館 ＆ 最後補貨',
-            desc: '愛因斯坦昔日愛店，餐後老城區＆BILLA 超市最後補齊伴手禮。',
-            boardingLabel: '早餐後往羅浮咖啡館電車上車處（地圖）',
-            boardingUrl: 'https://maps.app.goo.gl/zDCpEjb7MKdBxn95A',
-            map: 'https://maps.app.goo.gl/GGkfvwK2SCCipqrJA'
+            time: '11:45 – 13:30',
+            tag: '河岸散步',
+            title: '跳舞的房子拍照 ➔ Náplavka 河岸',
+            desc: '沿河往南走到跳舞的房子拍外觀，頂樓 Glass Bar 咖啡看心情（露台入場 150 CZK，點飲料 75 CZK；注意不要誤入晚間跨年套餐餐廳）。之後 Náplavka 河岸散步。',
+            map: 'https://www.google.com/maps/search/?api=1&query=Dancing%20House%20Praha',
+            multiMaps: [
+              { label: '跳舞的房子（地圖）', url: 'https://www.google.com/maps/search/?api=1&query=Dancing%20House%20Praha' },
+              { label: 'Náplavka 河岸（地圖）', url: 'https://www.google.com/maps/search/?api=1&query=N%C3%A1plavka%20Praha' }
+            ]
           },
           {
-            time: '16:30 – 18:00',
-            tag: '整理行李',
-            title: '回住宿放戰利品 ＆ 打包行李',
-            desc: '先把大行李整理好（明早 06:30 出發趕 10:30 飛機），換上最保暖衣物出門。',
-            boardingLabel: '下午回民宿電車上車處（地圖）',
-            boardingQuery: 'Národní třída Praha',
-            map: 'https://www.google.com/maps/search/?api=1&query=Podolsk%C3%A1+86+147+00+Praha+4'
+            time: '14:00 – 18:30',
+            tag: '休息打包',
+            title: '回住宿休息 ＆ 打包行李',
+            desc: '大行李先整理好，退稅物品放隨身或托運前先海關蓋章的位置。換最保暖衣物，手機與行動電源充飽。確認明早送機車的上車時間與地點。',
+            map: 'https://www.google.com/maps/search/?api=1&query=Kublov%20tram%20stop%20Praha',
+            multiMaps: [
+              { label: 'Kublov 電車站（地圖）', url: 'https://www.google.com/maps/search/?api=1&query=Kublov%20tram%20stop%20Praha' }
+            ]
           },
           {
-            time: '19:30 – 21:30',
+            time: '19:30 – 21:00',
             tag: '已訂位',
             title: '跨年晚餐：Lokál U Bílé kuželky（已訂位）',
-            desc: '小城區超人氣捷克酒館，大口喝現拉皮爾森生啤，飯後查理大橋散步提前回民宿避開人潮。',
-            boardingLabel: '傍晚往小城區晚餐上車處（地圖）',
+            desc: '小城區捷克酒館，預計 20:30–21:30 結束。',
+            boardingLabel: '住宿旁電車上車處（地圖）',
             boardingUrl: 'https://maps.app.goo.gl/5tDrycKhYUiUBLqB9',
-            map: 'https://maps.app.goo.gl/KAKrwZC9A5wrmtb77'
+            map: 'https://maps.app.goo.gl/KAKrwZC9A5wrmtb77',
+            multiMaps: [
+              { label: 'Lokál U Bílé kuželky（地圖）', url: 'https://www.google.com/maps/search/?api=1&query=Lok%C3%A1l%20U%20B%C3%ADl%C3%A9%20ku%C5%BEelky%20Praha' }
+            ]
+          },
+          {
+            time: '21:30 – 23:30',
+            tag: '老城廣場',
+            title: '步行查理大橋 ➔ 老城廣場',
+            desc: '晚餐後走查理大橋與 Karlova 街去老城廣場，約 15–20 分鐘。免費音樂節目到午夜，聖誕市集到 22:00。',
+            map: 'https://www.google.com/maps/search/?api=1&query=Old%20Town%20Square%20Praha',
+            multiMaps: [
+              { label: '查理大橋（地圖）', url: 'https://www.google.com/maps/search/?api=1&query=Charles%20Bridge%20Praha' },
+              { label: '老城廣場（地圖）', url: 'https://www.google.com/maps/search/?api=1&query=Old%20Town%20Square%20Praha' },
+              { label: '天文鐘（地圖）', url: 'https://www.google.com/maps/search/?api=1&query=Prague%20Astronomical%20Clock' }
+            ]
+          },
+          {
+            time: '23:30 – 00:15',
+            tag: '跨年倒數',
+            title: 'Smetana 河岸倒數 ➔ 地鐵／夜間電車回住宿',
+            desc: '23:30 移到 Smetanovo nábřeží 河岸避開廣場最擠處。倒數後搭地鐵（延長到約 02:30）或夜間電車回住宿，24 小時票還在效期內。',
+            map: 'https://www.google.com/maps/search/?api=1&query=Smetanovo%20n%C3%A1b%C5%99e%C5%BE%C3%AD%20Praha',
+            multiMaps: [
+              { label: 'Smetana 河岸（地圖）', url: 'https://www.google.com/maps/search/?api=1&query=Smetanovo%20n%C3%A1b%C5%99e%C5%BE%C3%AD%20Praha' },
+              { label: 'Malostranská 地鐵站（地圖）', url: 'https://www.google.com/maps/search/?api=1&query=Malostransk%C3%A1%20metro%20Praha' }
+            ]
           }
         ]
       },
@@ -1191,31 +1253,35 @@
         shortDate: '01/01',
         weekday: '週五元旦',
         city: '布拉格 ➔ 台北',
-        title: '機場海關退稅蓋章・滿載浪漫回憶返台',
+        title: '送機車已訂・機場退稅・返台',
         alerts: [
-          '🚕 06:30 公寓門口搭預約 Bolt 直達 PRG 第一航廈',
+          '🚕 去機場的車已訂好（預計 06:30 出發，請以訂車確認的時間為準）',
           '✈️ 10:30 華航 CI 068 起飛（01/02 05:25 抵桃園）'
         ],
-        transit: '06:30 從 Podolská 86 公寓門口搭乘預約好的 Bolt（或 AAA Taxi）前往布拉格機場 Terminal 1（車程約 30–35 分鐘，07:05 抵達辦理退稅與登機）。',
+        transit: '搭已訂好的送機車前往布拉格機場 Terminal 1，車程約 30–35 分鐘，約 07:05 抵達辦理退稅與登機。出門前檢查護照、退稅單與退稅物品、充電器。',
         boardings: [
-          { label: '06:30 預約送機上車處 (Podolská 86 公寓門口)', query: 'Podolská 86 147 00 Praha 4' }
+          { label: '布拉格機場 Terminal 1', query: 'Václav Havel Airport Prague Terminal 1' }
         ],
         events: [
           {
             time: '07:05 – 09:30',
             tag: '海關退稅',
             title: '布拉格機場 T1 海關退稅 ＆ 登機報到',
-            desc: '退稅物品請放手提行李或托運前先至海關蓋章，免稅店花光剩餘克朗與歐元零錢。',
-            boardingLabel: '06:30 公寓門口送機上車處（地圖）',
-            boardingQuery: 'Podolská 86 147 00 Praha 4',
-            map: 'https://www.google.com/maps/search/?api=1&query=V%C3%A1clav+Havel+Airport+Prague+Terminal+1'
+            desc: '退稅物品保持未使用、標籤在、容易拿出來檢查；先海關蓋章再托運。免稅店花光剩餘克朗零錢。',
+            map: 'https://www.google.com/maps/search/?api=1&query=V%C3%A1clav%20Havel%20Airport%20Prague%20Terminal%201',
+            multiMaps: [
+              { label: '布拉格機場 T1（地圖）', url: 'https://www.google.com/maps/search/?api=1&query=V%C3%A1clav%20Havel%20Airport%20Prague%20Terminal%201' }
+            ]
           },
           {
             time: '10:30 – 05:25+1',
             tag: '平安返台',
             title: '中華航空 CI 068 直飛台北桃園',
-            desc: '1/1 10:30 起飛，1/2 清晨 05:25 平安抵達台灣！',
-            map: 'https://www.google.com/maps/search/?api=1&query=Taoyuan+International+Airport'
+            desc: '1/1 10:30 起飛，1/2 清晨 05:25 抵達台灣。',
+            map: 'https://www.google.com/maps/search/?api=1&query=Taoyuan%20International%20Airport',
+            multiMaps: [
+              { label: '桃園機場（地圖）', url: 'https://www.google.com/maps/search/?api=1&query=Taoyuan%20International%20Airport' }
+            ]
           }
         ]
       }
