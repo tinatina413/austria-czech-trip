@@ -92,7 +92,7 @@
         <div class="grid grid-cols-2 gap-2 mt-3 text-sm">
           <div class="bg-white/10 rounded-2xl px-3 py-2"><div class="text-[11px] text-sand/80">12/29（二）佩特任＋城堡</div><div class="font-bold text-lg">09:05 出門</div></div>
           <div class="bg-white/10 rounded-2xl px-3 py-2"><div class="text-[11px] text-sand/80">12/30（三）帝國咖啡館</div><div class="font-bold text-lg">08:45 出門</div></div>
-          <div class="bg-white/10 rounded-2xl px-3 py-2"><div class="text-[11px] text-sand/80">12/31（四）羅浮早午餐</div><div class="font-bold text-lg">09:30 出門</div></div>
+          <div class="bg-white/10 rounded-2xl px-3 py-2"><div class="text-[11px] text-sand/80">12/31（四）08:00 起床・羅浮早餐</div><div class="font-bold text-lg">08:35 出門</div></div>
           <div class="bg-white/10 rounded-2xl px-3 py-2"><div class="text-[11px] text-sand/80">1/1（五）送機車已訂</div><div class="font-bold text-lg">提早 10 分鐘等車</div></div>
         </div>
         <p class="text-[11px] text-sand/80 mt-2">12/30 最晚 09:05 出門；1/1 以訂車確認的上車時間為準。</p>
@@ -1176,24 +1176,28 @@
         shortDate: '12/31',
         weekday: '週四跨年夜',
         city: '布拉格跨年',
-        title: '羅浮早午餐・跳舞的房子・跨年晚餐・河岸倒數',
+        title: '羅浮早餐・Westfield Chodov・跨年晚餐・河岸倒數',
         alerts: [
+          '⏰ 08:00 起床，08:35 出門，09:00–09:15 到 Café Louvre 吃早餐',
+          '🛍️ Westfield Chodov 跨年當天 14:00 就關門，13:45 前離開',
           '🎫 早上第一次搭車前啟用 App 24 小時票（140 CZK/人，上車前至少 1 分鐘啟用）',
           '🍽️ 19:30 已訂位 Lokál U Bílé kuželky',
           '🚕 去機場的車已訂好，今晚不用再訂；確認上車時間與地點即可',
           '🎆 布拉格市中心沒有官方煙火秀，不要期待煙火，跨年重點是老城廣場音樂與河岸氛圍'
         ],
-        transit: '白天步行加電車，晚上晚餐後步行去老城廣場，23:30 移到 Smetana 河岸避開最擠的人潮。跨年夜地鐵延長到約 02:30、夜間電車約 15 分鐘一班，回住宿用 24 小時票即可。',
+        transit: '早上電車去 Café Louvre，早餐後從 Národní třída 搭地鐵 C 線直達 Chodov 站去 Westfield Chodov（約 20 分鐘），商場 14:00 關門，13:45 前離開回住宿整理。晚上晚餐後步行去老城廣場，23:30 移到 Smetana 河岸避開最擠的人潮。跨年夜地鐵延長到約 02:30、夜間電車約 15 分鐘一班，回住宿用 24 小時票即可。',
         boardings: [
           { label: '住宿旁電車上車處 (Kublov)', url: 'https://maps.app.goo.gl/5tDrycKhYUiUBLqB9' },
+          { label: 'Národní třída 地鐵站（C 線往 Chodov）', query: 'Národní třída metro Praha' },
+          { label: 'Chodov 地鐵站（商場旁）', query: 'Chodov metro Praha' },
           { label: '跨夜回住宿地鐵站 (Malostranská)', query: 'Malostranská Praha' }
         ],
         events: [
           {
-            time: '10:00 – 11:30',
-            tag: '早午餐',
-            title: '早午餐：Café Louvre 羅浮咖啡館',
-            desc: '不吃早餐，直接 10:00 到吃早午餐。跨年當天菜單可能與平日不同，以現場為準。',
+            time: '09:00 – 10:15',
+            tag: '早餐',
+            title: '早餐：Café Louvre 羅浮咖啡館',
+            desc: '08:00 起床，08:35 出門，09:00–09:15 到。跨年當天菜單可能與平日不同，以現場為準。吃完直接去搭地鐵，商場 14:00 關門不要拖太晚。',
             boardingLabel: '住宿旁電車上車處（地圖）',
             boardingUrl: 'https://maps.app.goo.gl/5tDrycKhYUiUBLqB9',
             map: 'https://maps.app.goo.gl/GGkfvwK2SCCipqrJA',
@@ -1202,21 +1206,22 @@
             ]
           },
           {
-            time: '11:45 – 13:30',
-            tag: '河岸散步',
-            title: '跳舞的房子拍照 ➔ Náplavka 河岸',
-            desc: '沿河往南走到跳舞的房子拍外觀，頂樓 Glass Bar 咖啡看心情（露台入場 150 CZK，點飲料 75 CZK；注意不要誤入晚間跨年套餐餐廳）。之後 Náplavka 河岸散步。',
-            map: 'https://www.google.com/maps/search/?api=1&query=Dancing%20House%20Praha',
+            time: '10:45 – 13:45',
+            tag: '商場 14:00 關門',
+            title: 'Westfield Chodov 逛街',
+            desc: '早餐後從 Národní třída 搭地鐵 C 線直達 Chodov 站（約 20 分鐘），出站就到商場。跨年當天 14:00 就關門，13:45 前離開，午餐可在商場裡解決。',
+            map: 'https://maps.app.goo.gl/BGUXCxbfarYhY9Nk9?g_st=ic',
             multiMaps: [
-              { label: '跳舞的房子（地圖）', url: 'https://www.google.com/maps/search/?api=1&query=Dancing%20House%20Praha' },
-              { label: 'Náplavka 河岸（地圖）', url: 'https://www.google.com/maps/search/?api=1&query=N%C3%A1plavka%20Praha' }
+              { label: 'Westfield Chodov（地圖）', url: 'https://maps.app.goo.gl/BGUXCxbfarYhY9Nk9?g_st=ic' },
+              { label: 'Národní třída 地鐵站（地圖）', url: 'https://www.google.com/maps/search/?api=1&query=Narodni+trida+metro+Praha' },
+              { label: 'Chodov 地鐵站（地圖）', url: 'https://www.google.com/maps/search/?api=1&query=Chodov+metro+Praha' }
             ]
           },
           {
-            time: '14:00 – 18:30',
+            time: '14:30 – 18:45',
             tag: '休息打包',
             title: '回住宿休息 ＆ 打包行李',
-            desc: '大行李先整理好，退稅物品放隨身或托運前先海關蓋章的位置。換最保暖衣物，手機與行動電源充飽。確認明早送機車的上車時間與地點。',
+            desc: '商場結束後回住宿整理行李、休息、換裝。大行李先整理好，退稅物品放隨身或托運前先海關蓋章的位置。換最保暖衣物，手機與行動電源充飽。確認明早送機車的上車時間與地點。18:45 出門去晚餐。',
             map: 'https://www.google.com/maps/search/?api=1&query=Kublov%20tram%20stop%20Praha',
             multiMaps: [
               { label: 'Kublov 電車站（地圖）', url: 'https://www.google.com/maps/search/?api=1&query=Kublov%20tram%20stop%20Praha' }
